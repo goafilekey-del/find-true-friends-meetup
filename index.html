@@ -24,9 +24,52 @@
     .toggle-thumb { transition: transform 0.2s ease; }
     .brand-gradient { background: linear-gradient(135deg, #ec4899 0%, #f43f5e 50%, #fb7185 100%); }
     .hero-bg { background: radial-gradient(circle at top center, #ffe4e6 0%, #fdf2f8 38%, #fbf9fc 80%); }
+    .swipe-card { touch-action: pan-y; transition: transform 0.25s ease, opacity 0.25s ease; }
+    .swipe-right { transform: translateX(120%) rotate(14deg) !important; opacity: 0 !important; }
+    .swipe-left { transform: translateX(-120%) rotate(-14deg) !important; opacity: 0 !important; }
   </style>
 </head>
 <body class="min-h-screen antialiased">
+
+  <!-- Welcome Entry Banner / Ad Popup -->
+  <div id="welcomeAdModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-rose-200 relative text-center overflow-hidden">
+      <button id="closeWelcomeAd" type="button" aria-label="Close" class="absolute top-4 right-4 p-1.5 rounded-full text-gray-400 hover:bg-gray-100 hover:text-gray-700">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-600 text-[11px] font-extrabold mb-3">
+        <span>🔞 18+ ONLY</span><span>•</span><span>🛡️ OWNER REVIEWED</span>
+      </div>
+
+      <div class="w-16 h-16 mx-auto mb-3 rounded-2xl brand-gradient text-white flex items-center justify-center text-3xl shadow-lg shadow-rose-200">
+        💋
+      </div>
+
+      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 mb-2 leading-tight">
+        Welcome to True Friends &amp; Meetup
+      </h2>
+      <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4">
+        Everything you are looking for is available right here — real 18+ friendships, dating, matchmaking, and Owner-assisted introductions. Safe, private, and personally reviewed for trusted connections.
+      </p>
+
+      <div class="grid grid-cols-2 gap-2 text-[11px] font-semibold text-gray-700 mb-5">
+        <div class="rounded-xl bg-rose-50 border border-rose-100 p-2.5">🌹 Quality Service &amp; Support</div>
+        <div class="rounded-xl bg-emerald-50 border border-emerald-100 p-2.5">🔒 Safe &amp; Trusted Space</div>
+        <div class="rounded-xl bg-amber-50 border border-amber-100 p-2.5">👑 6-Mo VIP • €19.99</div>
+        <div class="rounded-xl bg-pink-50 border border-pink-100 p-2.5">♾️ Lifetime • €49.99</div>
+      </div>
+
+      <div class="space-y-2">
+        <button id="welcomeExploreBtn" type="button" class="w-full py-2.5 rounded-xl brand-gradient text-white text-sm font-bold shadow-md shadow-rose-200 hover:opacity-95 transition">
+          Visit &amp; Explore Now 🔥
+        </button>
+        <button id="welcomeVipBtn" type="button" class="w-full py-2 rounded-xl bg-amber-100 text-amber-950 text-xs font-bold hover:bg-amber-200 transition">
+          View VIP &amp; Lifetime Packages 👑
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Top Navbar -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-rose-100">
@@ -52,6 +95,10 @@
           <span id="pendingBadge" class="hidden px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-red-600 text-white leading-none">0</span>
         </button>
 
+        <button id="vipNavBtn" type="button" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 sm:px-3 py-1.5 rounded-lg bg-gradient-to-r from-amber-400 to-yellow-500 text-amber-950 shadow-sm hover:opacity-95 transition">
+          <span>👑</span><span class="hidden sm:inline">VIP</span>
+        </button>
+
         <button id="authActionBtn" type="button" class="text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-lg bg-gray-900 text-white hover:bg-gray-800 transition">
           Log In
         </button>
@@ -70,7 +117,7 @@
     <div class="max-w-3xl mx-auto px-4 sm:px-6 pt-9 pb-8 text-center">
       <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white text-rose-600 text-xs font-bold mb-4 border border-rose-200 shadow-sm">
         <span class="px-1.5 py-0.5 rounded bg-rose-600 text-white text-[10px] font-extrabold">18+</span>
-        <span>Adults Only • Owner Approved • Safe Community</span>
+        <span>🔞 Adults Only • 💋 Real Dating &amp; Meetup • Owner Approved</span>
       </div>
       <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-gray-900 mb-3 leading-tight">
         Find Your <span class="text-transparent bg-clip-text brand-gradient">True Friends</span> &amp; Meetup
@@ -93,6 +140,10 @@
           <svg class="w-4 h-4 text-rose-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
           18+ Safe Space
         </span>
+        <span class="inline-flex items-center gap-1.5 text-purple-700 font-semibold">
+          <svg class="w-4 h-4 text-purple-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          📹 Private Video Calls (Consent)
+        </span>
       </div>
 
       <div class="flex flex-wrap items-center justify-center gap-2.5">
@@ -105,6 +156,23 @@
         <button id="heroContactBtn" type="button" class="px-5 py-2.5 rounded-xl bg-white text-rose-600 text-xs sm:text-sm font-semibold border border-rose-200 hover:bg-rose-50 transition">
           Contact Owner
         </button>
+        <button id="heroVipBtn" type="button" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 text-amber-950 text-xs sm:text-sm font-extrabold shadow-md shadow-amber-200 hover:opacity-95 transition">
+          👑 VIP • €19.99 / 6 Mo
+        </button>
+      </div>
+
+      <!-- Compact VIP Membership Promo Strip -->
+      <div class="mt-6 max-w-2xl mx-auto rounded-2xl bg-gradient-to-r from-amber-50 via-yellow-50 to-rose-50 border border-amber-200/80 px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-left shadow-sm">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl leading-none">👑</span>
+          <div>
+            <div class="text-xs sm:text-sm font-extrabold text-gray-900">VIP (<span class="text-amber-700">€19.99 / 6 Mo</span>) &amp; <span class="text-rose-600">Lifetime €49.99</span></div>
+            <div class="text-[11px] text-gray-600">🔥 One-time payment • 💎 Golden VIP badge • 🌹 Priority Owner support • No auto-renew</div>
+          </div>
+        </div>
+        <button id="bannerVipBtn" type="button" class="shrink-0 px-3.5 py-1.5 rounded-lg bg-amber-950 text-amber-300 text-xs font-bold hover:bg-black transition">
+          Get VIP →
+        </button>
       </div>
     </div>
   </section>
@@ -116,9 +184,36 @@
         <h2 class="text-lg sm:text-xl font-bold text-gray-900">Approved Member Showcase</h2>
         <p id="resultsSubtitle" class="text-xs sm:text-sm text-gray-500">Loading profiles...</p>
       </div>
-      <button id="resetFiltersBtn" type="button" class="hidden self-start sm:self-auto text-xs font-semibold text-rose-600 hover:text-rose-700 underline">
-        Reset filters
-      </button>
+      <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+        <div class="inline-flex bg-gray-100 p-0.5 rounded-xl border border-gray-200">
+          <button id="modeGridBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-gray-900 shadow-sm transition">
+            ▦ Grid
+          </button>
+          <button id="modeSwipeBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold text-gray-600 hover:text-gray-900 transition">
+            🔥 Swipe
+          </button>
+        </div>
+        <button id="openLocationBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold hover:bg-rose-100 transition">
+          📍 Locations
+        </button>
+        <button id="resetFiltersBtn" type="button" class="hidden text-xs font-semibold text-rose-600 hover:text-rose-700 underline">
+          Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- City-Level Location Bar (updates dynamically per country) -->
+    <div id="cityQuickBar" class="hidden mb-3 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+
+    <!-- Swipe Deck Container (shown in Swipe Mode) -->
+    <div id="swipeSection" class="hidden mb-8">
+      <div id="swipeDeck" class="max-w-sm mx-auto"></div>
+      <div class="max-w-sm mx-auto flex items-center justify-center gap-4 mt-4">
+        <button id="swipePassBtn" type="button" aria-label="Pass" class="w-14 h-14 rounded-full bg-white border-2 border-gray-200 shadow-md text-2xl text-gray-500 hover:border-red-300 hover:text-red-500 hover:scale-105 transition flex items-center justify-center">✖</button>
+        <button id="swipeConnectBtn" type="button" aria-label="Contact Owner" class="w-12 h-12 rounded-full bg-amber-100 border-2 border-amber-300 shadow-md text-xl text-amber-900 hover:scale-105 transition flex items-center justify-center">👑</button>
+        <button id="swipeLikeBtn" type="button" aria-label="Like" class="w-14 h-14 rounded-full brand-gradient shadow-lg shadow-rose-200 text-2xl text-white hover:scale-105 transition flex items-center justify-center">❤️</button>
+      </div>
+      <p id="swipeHint" class="text-center text-[11px] text-gray-500 mt-2">Drag card left to Pass or right to Like • Liked profiles can be connected via the Owner</p>
     </div>
 
     <!-- Country Pills -->
@@ -205,6 +300,94 @@
         <button id="termsBtn" type="button" class="hover:text-gray-800 underline">Terms</button>
       </div>
     </footer>
+    <!-- Security, Privacy & Trust Center -->
+    <section class="mt-12 pt-8 border-t border-rose-100">
+      <div class="mb-4">
+        <h2 class="text-lg font-bold text-gray-900">🛡️ Security, Privacy &amp; Trust Center</h2>
+        <p class="text-xs text-gray-500">Built to keep every 18+ member safe, respected, and protected.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-white border border-rose-100 rounded-2xl p-4 shadow-sm">
+          <div class="text-xl mb-1.5">✅</div>
+          <div class="text-xs font-extrabold text-gray-900 mb-1">Owner Screening</div>
+          <p class="text-[11px] text-gray-600 leading-relaxed">Every profile is manually reviewed by the Owner before appearing publicly.</p>
+        </div>
+        <div class="bg-white border border-rose-100 rounded-2xl p-4 shadow-sm">
+          <div class="text-xl mb-1.5">🔒</div>
+          <div class="text-xs font-extrabold text-gray-900 mb-1">Hide Profile Anytime</div>
+          <p class="text-[11px] text-gray-600 leading-relaxed">Switch to Private Mode anytime to hide your profile while you browse, swipe, and enjoy freely. Only country &amp; city are ever shown.</p>
+        </div>
+        <div class="bg-white border border-rose-100 rounded-2xl p-4 shadow-sm">
+          <div class="text-xl mb-1.5">🤖</div>
+          <div class="text-xs font-extrabold text-gray-900 mb-1">Anti-Bot Protection</div>
+          <p class="text-[11px] text-gray-600 leading-relaxed">Human Captcha check + email verification help stop fake and spam sign-ups.</p>
+        </div>
+        <div class="bg-white border border-rose-100 rounded-2xl p-4 shadow-sm">
+          <div class="text-xl mb-1.5">💳</div>
+          <div class="text-xs font-extrabold text-gray-900 mb-1">Safe Payments</div>
+          <p class="text-[11px] text-gray-600 leading-relaxed">Zero card details stored on this website. Payments go only via official Owner links.</p>
+        </div>
+      </div>
+      <div class="mt-3 rounded-2xl bg-red-50 border border-red-200 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="text-xs text-red-950 leading-relaxed">
+          <div class="font-extrabold mb-0.5">🚨 Zero Tolerance for Fraud, Scams &amp; Fake Profiles</div>
+          <p class="text-[11px] text-red-900/90">Deception, harassment, impersonation, or financial scams are strictly prohibited. If you notice any suspicious activity, use the <strong>Report</strong> button on the profile to notify the Owner immediately — violating accounts will be reviewed and permanently removed.</p>
+        </div>
+        <button id="reportScamBannerBtn" type="button" class="shrink-0 px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition shadow-sm">
+          🚨 Report to Owner
+        </button>
+      </div>
+    </section>
+
+    <!-- Anonymous Member Reviews & Feedback Section -->
+    <section class="mt-12 pt-8 border-t border-rose-100">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-4">
+        <div>
+          <h2 class="text-lg font-bold text-gray-900">🙈 Anonymous Member Reviews</h2>
+          <p class="text-xs text-gray-500">Real members can hide their name/profile and share reviews anonymously through the Owner.</p>
+        </div>
+        <button id="submitReviewBtn" type="button" class="self-start sm:self-auto px-3.5 py-2 rounded-lg border border-indigo-200 bg-indigo-50 text-indigo-800 text-xs font-bold hover:bg-indigo-100 transition">
+          🙈 Submit Anonymous Review
+        </button>
+      </div>
+      <div class="mb-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-[10px] font-bold text-amber-900">
+        ℹ️ Demo preview layout — real anonymous reviews submitted by members will appear here after Owner approval
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+        <div class="bg-white border border-indigo-100 rounded-2xl p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-extrabold text-gray-900">🙈 Hidden Member (Demo)</span>
+            <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700">DEMO</span>
+          </div>
+          <p class="text-[11px] text-gray-600 leading-relaxed">"Template slot: Real anonymous feedback about privacy and profile-hiding goes here."</p>
+          <div class="text-[10px] text-gray-400 mt-2">Switzerland • Identity Hidden</div>
+        </div>
+        <div class="bg-white border border-indigo-100 rounded-2xl p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-extrabold text-gray-900">🙈 Hidden Member (Demo)</span>
+            <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700">DEMO</span>
+          </div>
+          <p class="text-[11px] text-gray-600 leading-relaxed">"Template slot: Real anonymous feedback about country/city search across Europe &amp; Canada goes here."</p>
+          <div class="text-[10px] text-gray-400 mt-2">Germany • Identity Hidden</div>
+        </div>
+        <div class="bg-white border border-indigo-100 rounded-2xl p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-extrabold text-gray-900">🙈 Hidden Member (Demo)</span>
+            <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700">DEMO</span>
+          </div>
+          <p class="text-[11px] text-gray-600 leading-relaxed">"Template slot: Real anonymous feedback about Owner screening and anti-fraud reporting goes here."</p>
+          <div class="text-[10px] text-gray-400 mt-2">Canada • Identity Hidden</div>
+        </div>
+        <div class="bg-white border border-indigo-100 rounded-2xl p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-extrabold text-gray-900">🙈 Hidden Member (Demo)</span>
+            <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700">DEMO</span>
+          </div>
+          <p class="text-[11px] text-gray-600 leading-relaxed">"Template slot: Real anonymous feedback about VIP options and swipe mode goes here."</p>
+          <div class="text-[10px] text-gray-400 mt-2">Netherlands • Identity Hidden</div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Floating Contact Owner Button -->
@@ -293,22 +476,140 @@
 
   <!-- Auth Modal (Log In / Sign Up) -->
   <div id="authModal" class="hidden fixed inset-0 z-40 modal-backdrop flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-rose-100 relative">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-rose-100 relative max-h-[92vh] overflow-y-auto">
       <button id="closeAuthModal" type="button" aria-label="Close" class="absolute top-4 right-4 p-1.5 rounded-lg text-gray-400 hover:bg-gray-100 hover:text-gray-700">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
 
-      <div class="flex items-center gap-2 mb-4">
-        <span class="px-2 py-0.5 rounded bg-rose-600 text-white text-[10px] font-extrabold">18+ ONLY</span>
-        <span class="text-xs font-semibold text-gray-500">Member Access</span>
+      <div class="flex items-center gap-2 mb-2">
+        <span class="px-2 py-0.5 rounded bg-rose-600 text-white text-[10px] font-extrabold">🔞 18+ ONLY</span>
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-purple-100 text-purple-800 text-[10px] font-bold">
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          Video Calls
+        </span>
+        <span class="text-xs font-semibold text-gray-500">💋 🔥 🌹</span>
+      </div>
+      <div class="mb-3 px-2.5 py-1.5 rounded-lg bg-rose-50 border border-rose-100 text-[11px] font-semibold text-rose-800 flex items-center gap-1.5">
+        <span>📹</span>
+        <span>Private Video Calls &amp; Fun — 18+ Mutual Consent Only</span>
       </div>
 
-      <div class="flex gap-2 mb-5 bg-gray-100 p-1 rounded-xl">
+      <div class="flex gap-2 mb-4 bg-gray-100 p-1 rounded-xl">
         <button id="tabLogin" type="button" class="flex-1 py-1.5 text-xs font-semibold rounded-lg bg-white text-gray-900 shadow-sm">Log In</button>
-        <button id="tabSignup" type="button" class="flex-1 py-1.5 text-xs font-semibold rounded-lg text-gray-600">Sign Up</button>
+        <button id="tabSignup" type="button" class="flex-1 py-1.5 text-xs font-semibold rounded-lg text-gray-600">Sign Up 🔥</button>
       </div>
 
       <form id="authForm" class="space-y-3">
+        <div id="signupExtraFields" class="hidden space-y-2.5">
+          <div class="p-3 rounded-xl bg-gradient-to-r from-rose-50 via-pink-50 to-amber-50 border border-rose-200 text-[11px] text-rose-900 space-y-1">
+            <div class="flex items-center justify-between gap-2 font-extrabold">
+              <span>🌹 Join for Owner-Approved Connections</span>
+              <span class="px-1.5 py-0.5 rounded bg-rose-600 text-white text-[9px]">18+ SAFE</span>
+            </div>
+            <p class="text-[11px] text-gray-700 leading-snug">
+              📹 <strong>Private Video Calls</strong> &amp; direct chat • 💋 <strong>Private Fun &amp; Quality Time</strong> with your chosen partner (by mutual consent &amp; VIP) • 🙈 Hide your profile anytime.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <div class="col-span-2">
+              <label for="signupName" class="block text-xs font-medium text-gray-700 mb-1">Full Name / Display Name</label>
+              <input id="signupName" type="text" placeholder="Your real name" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500/30" />
+            </div>
+            <div>
+              <label for="signupAge" class="block text-xs font-medium text-gray-700 mb-1">Age (18–40)</label>
+              <input id="signupAge" type="number" min="18" max="40" value="24" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500/30" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label for="signupGender" class="block text-xs font-medium text-gray-700 mb-1">Gender</label>
+              <select id="signupGender" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-rose-500/30">
+                <option value="Women">Women 💃</option>
+                <option value="Men">Men 🕺</option>
+                <option value="Other">Other 🌈</option>
+              </select>
+            </div>
+            <div>
+              <label for="signupLookingFor" class="block text-xs font-medium text-gray-700 mb-1">Looking For</label>
+              <select id="signupLookingFor" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-rose-500/30">
+                <option value="Dating / Partner">Dating / Partner 🔥</option>
+                <option value="Serious Relationship">Serious Relationship ❤️</option>
+                <option value="Marriage / Life Partner">Life Partner 💍</option>
+                <option value="Friendship">Friendship 🌹</option>
+                <option value="Hobby Partner">Private Fun &amp; Video Calls 📹🥂</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label for="signupCountry" class="block text-xs font-medium text-gray-700 mb-1">Your Country</label>
+              <select id="signupCountry" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-rose-500/30">
+                <option value="Switzerland">🇨🇭 Switzerland</option>
+                <option value="Germany">🇩🇪 Germany</option>
+                <option value="Netherlands">🇳🇱 Netherlands</option>
+                <option value="Norway">🇳🇴 Norway</option>
+                <option value="France">🇫🇷 France</option>
+                <option value="Denmark">🇩🇰 Denmark</option>
+                <option value="Italy">🇮🇹 Italy</option>
+                <option value="Belgium">🇧🇪 Belgium</option>
+                <option value="Sweden">🇸🇪 Sweden</option>
+                <option value="Finland">🇫🇮 Finland</option>
+                <option value="Austria">🇦🇹 Austria</option>
+                <option value="Spain">🇪🇸 Spain</option>
+                <option value="Portugal">🇵🇹 Portugal</option>
+                <option value="Poland">🇵🇱 Poland</option>
+                <option value="Ireland">🇮🇪 Ireland</option>
+                <option value="Czechia">🇨🇿 Czechia</option>
+                <option value="Greece">🇬🇷 Greece</option>
+                <option value="Hungary">🇭🇺 Hungary</option>
+                <option value="Romania">🇷🇴 Romania</option>
+                <option value="Croatia">🇭🇷 Croatia</option>
+                <option value="Iceland">🇮🇸 Iceland</option>
+                <option value="Luxembourg">🇱🇺 Luxembourg</option>
+                <option value="Canada">🇨🇦 Canada</option>
+                <option value="UK">🇬🇧 UK</option>
+                <option value="US">🇺🇸 US</option>
+                <option value="Bangladesh">🇧🇩 Bangladesh</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="signupTargetCountry" class="block text-xs font-medium text-gray-700 mb-1">Partner Country 🌍</label>
+              <select id="signupTargetCountry" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-rose-500/30">
+                <option value="Switzerland">🇨🇭 Switzerland</option>
+                <option value="Germany">🇩🇪 Germany</option>
+                <option value="Netherlands">🇳🇱 Netherlands</option>
+                <option value="Norway">🇳🇴 Norway</option>
+                <option value="France">🇫🇷 France</option>
+                <option value="Denmark">🇩🇰 Denmark</option>
+                <option value="Italy">🇮🇹 Italy</option>
+                <option value="Belgium">🇧🇪 Belgium</option>
+                <option value="Sweden">🇸🇪 Sweden</option>
+                <option value="Finland">🇫🇮 Finland</option>
+                <option value="Austria">🇦🇹 Austria</option>
+                <option value="Spain">🇪🇸 Spain</option>
+                <option value="Portugal">🇵🇹 Portugal</option>
+                <option value="Poland">🇵🇱 Poland</option>
+                <option value="Ireland">🇮🇪 Ireland</option>
+                <option value="Czechia">🇨🇿 Czechia</option>
+                <option value="Greece">🇬🇷 Greece</option>
+                <option value="Hungary">🇭🇺 Hungary</option>
+                <option value="Romania">🇷🇴 Romania</option>
+                <option value="Croatia">🇭🇷 Croatia</option>
+                <option value="Iceland">🇮🇸 Iceland</option>
+                <option value="Luxembourg">🇱🇺 Luxembourg</option>
+                <option value="Canada">🇨🇦 Canada</option>
+                <option value="UK">🇬🇧 UK</option>
+                <option value="US">🇺🇸 US</option>
+                <option value="Any Country">Any Country 🌐</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
         <div>
           <label for="authEmail" class="block text-xs font-medium text-gray-700 mb-1">Email</label>
           <input id="authEmail" type="email" required placeholder="you@example.com" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500/30" />
@@ -317,17 +618,103 @@
           <label for="authPassword" class="block text-xs font-medium text-gray-700 mb-1">Password</label>
           <input id="authPassword" type="password" minlength="6" required placeholder="At least 6 characters" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500/30" />
         </div>
-        <div id="signupConsentWrap" class="hidden space-y-2 pt-1">
+
+        <div id="signupConsentWrap" class="hidden space-y-2.5 pt-1">
+          <!-- Human Verification Captcha -->
+          <div class="p-3 rounded-xl bg-gray-50 border border-gray-200">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[11px] font-bold text-gray-700">🛡️ Human Check (Captcha)</span>
+              <button id="refreshCaptchaBtn" type="button" class="text-[11px] font-semibold text-rose-600 hover:underline">↻ New</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <div id="captchaQuestion" class="px-3 py-1.5 rounded-lg bg-white border border-gray-200 font-mono text-sm font-extrabold text-gray-900 select-none tracking-wider shrink-0">3 + 4 = ?</div>
+              <input id="captchaInput" type="number" inputmode="numeric" placeholder="Answer" class="flex-1 min-w-0 px-3 py-1.5 text-sm border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-rose-500/30" />
+            </div>
+          </div>
+
+          <label class="flex items-start gap-2 p-2.5 rounded-xl bg-purple-50 border border-purple-200 text-xs text-purple-950 cursor-pointer">
+            <input id="signupVideoCallConsent" type="checkbox" checked class="mt-0.5 rounded border-purple-300 text-purple-600" />
+            <span>📹 <strong>Private Video Calls &amp; Fun (18+):</strong> I am interested in private video calls &amp; enjoyable conversations with my chosen partner by mutual consent. 🔞 💋 🔥 🌹</span>
+          </label>
+
           <label class="flex items-start gap-2 text-xs text-gray-600 cursor-pointer">
             <input id="consentAge" type="checkbox" class="mt-0.5 rounded border-gray-300 text-rose-600" />
-            <span>I confirm that I am <strong>18+ years old</strong>, uploading only my own photo with consent, and applying for Owner review.</span>
+            <span>I confirm that I am <strong>18+ years old</strong> 🔞, using my real details with consent, and applying for Owner review.</span>
           </label>
+        </div>
+
+        <div class="text-[10px] text-red-800 bg-red-50/80 border border-red-100 rounded-lg px-2.5 py-1.5 leading-snug">
+          🚨 <strong>Anti-Fraud Policy:</strong> Scams, fake profiles, or deception are strictly prohibited. Reported accounts are investigated and permanently removed by the Owner.
         </div>
         <div id="authError" class="hidden text-xs text-red-600 bg-red-50 border border-red-100 rounded-lg p-2.5"></div>
         <button id="authSubmitBtn" type="submit" class="w-full py-2.5 rounded-lg brand-gradient text-white text-sm font-semibold hover:opacity-95 transition">
           Log In
         </button>
       </form>
+    </div>
+  </div>
+
+  <!-- VIP Membership Modal -->
+  <div id="vipModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border-2 border-amber-300 relative max-h-[92vh] overflow-y-auto">
+      <button id="closeVipModal" type="button" aria-label="Close" class="absolute top-4 right-4 p-1.5 rounded-lg text-gray-400 hover:bg-gray-100 hover:text-gray-700">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div class="text-center mb-4">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-300 to-yellow-500 text-3xl shadow-md mb-2">👑</div>
+        <h3 class="text-xl font-extrabold text-gray-900">VIP Membership</h3>
+        <p class="text-xs text-gray-500 mt-0.5">Unlock premium visibility &amp; priority introductions 💎</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 mb-3">
+        <button id="plan6mBtn" type="button" data-plan="6-Month VIP (€19.99)" class="vip-plan-btn rounded-2xl bg-gradient-to-br from-amber-50 to-yellow-100/80 border-2 border-amber-400 p-3 text-center transition">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800 mb-0.5">6-Month VIP</div>
+          <div class="text-2xl font-extrabold text-gray-900">€19.99</div>
+          <div class="text-[11px] font-semibold text-amber-900">One-time • 6 Mo</div>
+        </button>
+        <button id="planLifeBtn" type="button" data-plan="Lifetime VIP (€49.99)" class="vip-plan-btn rounded-2xl bg-gradient-to-br from-rose-50 to-pink-100/80 border-2 border-gray-200 p-3 text-center transition">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-rose-700 mb-0.5">♾️ Lifetime</div>
+          <div class="text-2xl font-extrabold text-gray-900">€49.99</div>
+          <div class="text-[11px] font-semibold text-rose-800">One-time • Forever</div>
+        </button>
+      </div>
+
+      <ul class="space-y-1.5 text-xs text-gray-700 mb-3.5">
+        <li class="flex items-center gap-2"><span>👑</span><span>Golden <strong>VIP Badge</strong> on your profile card</span></li>
+        <li class="flex items-center gap-2"><span>🔥</span><span><strong>Priority placement</strong> at the top of search results</span></li>
+        <li class="flex items-center gap-2"><span>💬</span><span><strong>Direct chat &amp; messaging</strong> with your preferred partner</span></li>
+        <li class="flex items-center gap-2"><span>📹</span><span><strong>Private video call</strong> introductions (by mutual consent)</span></li>
+        <li class="flex items-center gap-2"><span>💋</span><span>Enjoy fun, genuine conversations &amp; priority Owner support</span></li>
+        <li class="flex items-center gap-2"><span>🌍</span><span>Match visibility across <strong>all preferred countries</strong></span></li>
+        <li class="flex items-center gap-2"><span>✅</span><span><strong>One-time payment</strong> — no automatic renewal</span></li>
+      </ul>
+
+      <div class="mb-3.5">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1.5">Select Payment Method</div>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" data-pay="Card Payment" class="pay-method-btn py-2 px-1.5 rounded-xl border-2 border-amber-400 bg-amber-50 text-[11px] font-bold text-gray-900 flex flex-col items-center gap-0.5 transition">
+            <span class="text-base">💳</span><span>Card</span>
+          </button>
+          <button type="button" data-pay="Crypto Payment" class="pay-method-btn py-2 px-1.5 rounded-xl border-2 border-gray-200 bg-white text-[11px] font-bold text-gray-700 flex flex-col items-center gap-0.5 transition">
+            <span class="text-base">₿</span><span>Crypto</span>
+          </button>
+          <button type="button" data-pay="Other Payment" class="pay-method-btn py-2 px-1.5 rounded-xl border-2 border-gray-200 bg-white text-[11px] font-bold text-gray-700 flex flex-col items-center gap-0.5 transition">
+            <span class="text-base">🌐</span><span>Others</span>
+          </button>
+        </div>
+        <p id="selectedPaymentNote" class="text-[11px] text-gray-600 mt-1.5 text-center">Selected: <strong>6-Month VIP (€19.99)</strong> via <strong>Card Payment</strong></p>
+      </div>
+
+      <div class="space-y-2">
+        <a id="vipTelegramBtn" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-sm font-bold transition">
+          <span>✈️</span><span>Request Payment Link on Telegram</span>
+        </a>
+        <a id="vipEmailBtn" href="#" class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-gray-900 hover:bg-black text-white text-sm font-bold transition">
+          <span>✉️</span><span>Request Payment Link via Email</span>
+        </a>
+      </div>
+      <p class="text-[10px] text-gray-500 text-center mt-2.5">For your security, do not share card details directly. The Owner will send an official payment link or wallet address after confirmation.</p>
     </div>
   </div>
 
@@ -350,6 +737,19 @@
       <h3 id="editorTitle" class="text-lg font-bold text-gray-900 mb-1">Apply / Edit Profile</h3>
       <p class="text-xs text-gray-500 mb-4">Your application will be sent to the Owner for review before appearing publicly.</p>
 
+      <div class="mb-4 rounded-xl bg-gradient-to-r from-amber-50 to-yellow-50 border border-amber-200 p-3 flex items-center justify-between gap-2">
+        <div>
+          <div class="text-xs font-extrabold text-amber-950">👑 VIP €19.99 • Lifetime €49.99</div>
+          <div class="text-[11px] text-amber-800">Direct chat, video calls &amp; fun connections • One-time payment</div>
+        </div>
+        <button id="editorVipBtn" type="button" class="px-3 py-1.5 rounded-lg bg-amber-500 text-amber-950 text-xs font-bold hover:bg-amber-400 shrink-0">View VIP</button>
+      </div>
+
+      <div class="mb-3 rounded-xl bg-indigo-50/70 border border-indigo-100 px-3 py-2 text-[11px] text-indigo-900 flex items-start gap-2">
+        <span class="text-sm leading-none">🙈</span>
+        <span><strong>Private Mode Available:</strong> Anytime after approval, you can hide your profile from public view and still browse, swipe, and enjoy the community privately.</span>
+      </div>
+
       <form id="editorForm" class="space-y-3">
         <div class="flex items-center gap-4 p-3 rounded-xl bg-rose-50/60 border border-rose-100">
           <div id="avatarPreviewWrap" class="w-16 h-16 rounded-full overflow-hidden shrink-0 bg-rose-100 flex items-center justify-center"></div>
@@ -369,7 +769,7 @@
           </div>
           <div>
             <label for="editAge" class="block text-xs font-medium text-gray-700 mb-1">Age (18+ Only)</label>
-            <input id="editAge" type="number" min="18" max="100" required value="22" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500/30" />
+            <input id="editAge" type="number" min="18" max="40" required value="22" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500/30" />
           </div>
         </div>
 
@@ -455,6 +855,18 @@
   </div>
 
   <!-- Toast Notification -->
+  <!-- Location Explorer Modal (Country & City-level privacy-safe discovery) -->
+  <div id="locationModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-rose-100 relative max-h-[88vh] flex flex-col">
+      <button id="closeLocationModal" type="button" aria-label="Close" class="absolute top-4 right-4 p-1.5 rounded-lg text-gray-400 hover:bg-gray-100 hover:text-gray-700">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <h3 class="text-lg font-extrabold text-gray-900 mb-1">📍 Explore Members by Location</h3>
+      <p class="text-xs text-gray-500 mb-4">Tap any country or city to see approved members there. Exact home addresses and live GPS are never shared for member privacy.</p>
+      <div id="locationDirectory" class="overflow-y-auto space-y-3 pr-1 flex-1"></div>
+    </div>
+  </div>
+
   <div id="toast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-gray-900 text-white text-xs font-medium shadow-lg text-center max-w-xs"></div>
 
   <script>
@@ -476,23 +888,42 @@
 
     const COUNTRIES = [
       'All Countries', 'Switzerland', 'Germany', 'Netherlands', 'Norway',
-      'France', 'Denmark', 'Italy', 'Belgium', 'UK', 'US'
+      'France', 'Denmark', 'Italy', 'Belgium', 'Sweden', 'Finland',
+      'Austria', 'Spain', 'Portugal', 'Poland', 'Ireland', 'Czechia',
+      'Greece', 'Hungary', 'Romania', 'Croatia', 'Iceland', 'Luxembourg',
+      'Canada', 'UK', 'US'
     ];
     const GENDERS = ['All', 'Women', 'Men', 'Other'];
-    const LOOKING_FOR = ['All', 'Friendship', 'Dating / Partner', 'Networking', 'Hobby Partner'];
-    const AGE_RANGES = ['All', '18–21', '22–25', '26+'];
+    const LOOKING_FOR = ['All', 'Dating / Partner', 'Serious Relationship', 'Marriage / Life Partner', 'Friendship', 'Hobby Partner'];
+    const AGE_RANGES = ['All', '18–23', '24–30', '31–40'];
 
     const FLAG_BADGES = {
-      Switzerland: `<span title="Switzerland" class="inline-flex items-center justify-center w-4 h-3.5 rounded-[2px] bg-red-600 text-white text-[9px] font-bold leading-none">+</span>`,
-      Germany:     `<span title="Germany" class="inline-block w-4 h-3 rounded-[2px] overflow-hidden align-middle" style="background:linear-gradient(#111827 33%,#dc2626 33%,#dc2626 66%,#facc15 66%)"></span>`,
-      France:      `<span title="France" class="inline-block w-4 h-3 rounded-[2px] overflow-hidden align-middle" style="background:linear-gradient(90deg,#1d4ed8 33%,#f8fafc 33%,#f8fafc 66%,#dc2626 66%)"></span>`,
-      Netherlands: `<span title="Netherlands" class="inline-block w-4 h-3 rounded-[2px] overflow-hidden align-middle" style="background:linear-gradient(#dc2626 33%,#f8fafc 33%,#f8fafc 66%,#1d4ed8 66%)"></span>`,
-      Norway:      `<span title="Norway" class="inline-flex items-center justify-center w-4 h-3 rounded-[2px] bg-red-600 text-blue-900 text-[9px] font-bold leading-none">┼</span>`,
-      Denmark:     `<span title="Denmark" class="inline-flex items-center justify-center w-4 h-3 rounded-[2px] bg-red-600 text-white text-[9px] font-bold leading-none">┼</span>`,
-      Italy:       `<span title="Italy" class="inline-block w-4 h-3 rounded-[2px] overflow-hidden align-middle" style="background:linear-gradient(90deg,#16a34a 33%,#f8fafc 33%,#f8fafc 66%,#dc2626 66%)"></span>`,
-      Belgium:     `<span title="Belgium" class="inline-block w-4 h-3 rounded-[2px] overflow-hidden align-middle" style="background:linear-gradient(90deg,#111827 33%,#facc15 33%,#facc15 66%,#dc2626 66%)"></span>`,
-      UK:          `<span title="UK" class="inline-flex items-center justify-center w-4 h-3 rounded-[2px] bg-blue-900 text-red-500 text-[9px] font-bold leading-none">┼</span>`,
-      US:          `<span title="US" class="inline-block w-4 h-3 rounded-[2px] overflow-hidden align-middle" style="background:repeating-linear-gradient(#dc2626 0 2px,#fff 2px 4px)"></span>`
+      Switzerland: `<span title="Switzerland" class="text-sm leading-none align-middle">🇨🇭</span>`,
+      Germany: `<span title="Germany" class="text-sm leading-none align-middle">🇩🇪</span>`,
+      Netherlands: `<span title="Netherlands" class="text-sm leading-none align-middle">🇳🇱</span>`,
+      Norway: `<span title="Norway" class="text-sm leading-none align-middle">🇳🇴</span>`,
+      France: `<span title="France" class="text-sm leading-none align-middle">🇫🇷</span>`,
+      Denmark: `<span title="Denmark" class="text-sm leading-none align-middle">🇩🇰</span>`,
+      Italy: `<span title="Italy" class="text-sm leading-none align-middle">🇮🇹</span>`,
+      Belgium: `<span title="Belgium" class="text-sm leading-none align-middle">🇧🇪</span>`,
+      Sweden: `<span title="Sweden" class="text-sm leading-none align-middle">🇸🇪</span>`,
+      Finland: `<span title="Finland" class="text-sm leading-none align-middle">🇫🇮</span>`,
+      Austria: `<span title="Austria" class="text-sm leading-none align-middle">🇦🇹</span>`,
+      Spain: `<span title="Spain" class="text-sm leading-none align-middle">🇪🇸</span>`,
+      Portugal: `<span title="Portugal" class="text-sm leading-none align-middle">🇵🇹</span>`,
+      Poland: `<span title="Poland" class="text-sm leading-none align-middle">🇵🇱</span>`,
+      Ireland: `<span title="Ireland" class="text-sm leading-none align-middle">🇮🇪</span>`,
+      Czechia: `<span title="Czechia" class="text-sm leading-none align-middle">🇨🇿</span>`,
+      Greece: `<span title="Greece" class="text-sm leading-none align-middle">🇬🇷</span>`,
+      Hungary: `<span title="Hungary" class="text-sm leading-none align-middle">🇭🇺</span>`,
+      Romania: `<span title="Romania" class="text-sm leading-none align-middle">🇷🇴</span>`,
+      Croatia: `<span title="Croatia" class="text-sm leading-none align-middle">🇭🇷</span>`,
+      Iceland: `<span title="Iceland" class="text-sm leading-none align-middle">🇮🇸</span>`,
+      Luxembourg: `<span title="Luxembourg" class="text-sm leading-none align-middle">🇱🇺</span>`,
+      Canada: `<span title="Canada" class="text-sm leading-none align-middle">🇨🇦</span>`,
+      UK: `<span title="UK" class="text-sm leading-none align-middle">🇬🇧</span>`,
+      US: `<span title="US" class="text-sm leading-none align-middle">🇺🇸</span>`,
+      Bangladesh: `<span title="Bangladesh" class="text-sm leading-none align-middle">🇧🇩</span>`
     };
 
     let allProfiles = [];
@@ -500,8 +931,14 @@
     let authMode = 'login';
     let selectedAvatarFile = null;
     let previewDataUrl = '';
+    let viewMode = 'grid'; // 'grid' | 'swipe'
+    let swipeIndex = 0;
+    let likedIds = [];
+    try { likedIds = JSON.parse(localStorage.getItem('tf_liked_ids') || '[]'); } catch (_) { likedIds = []; }
+
     let state = {
       country: 'All Countries',
+      city: 'All Cities',
       gender: 'All',
       lookingFor: 'All',
       ageRange: 'All',
@@ -561,6 +998,27 @@
       const emLabel = document.getElementById('emailLabel');
       emLink.href = `mailto:${OWNER_CONTACT_EMAIL}?subject=${encodeURIComponent('Find Your True Friends & Meetup — Inquiry')}`;
       emLabel.textContent = OWNER_CONTACT_EMAIL;
+
+      const vipTg = document.getElementById('vipTelegramBtn');
+      if (vipTg) vipTg.href = `https://t.me/${encodeURIComponent(cleanTg)}`;
+      updateVipLinks();
+    }
+
+    let selectedVipPlan = '6-Month VIP (€19.99)';
+    let selectedPayMethod = 'Card Payment';
+    function updateVipLinks() {
+      const cleanTg = OWNER_TELEGRAM_USERNAME.replace(/^@/, '');
+      const noteEl = document.getElementById('selectedPaymentNote');
+      if (noteEl) {
+        noteEl.innerHTML = `Selected: <strong>${escapeHtml(selectedVipPlan)}</strong> via <strong>${escapeHtml(selectedPayMethod)}</strong>`;
+      }
+      const msg = `Hello Owner, I would like to activate ${selectedVipPlan} (one-time payment) using ${selectedPayMethod}. My registered email is: ${currentUser ? currentUser.email : ''}`;
+      const vipTg = document.getElementById('vipTelegramBtn');
+      if (vipTg) vipTg.href = `https://t.me/${encodeURIComponent(cleanTg)}?text=${encodeURIComponent(msg)}`;
+      const vipEm = document.getElementById('vipEmailBtn');
+      if (vipEm) {
+        vipEm.href = `mailto:${OWNER_CONTACT_EMAIL}?subject=${encodeURIComponent(selectedVipPlan + ' — ' + selectedPayMethod)}&body=${encodeURIComponent(msg)}`;
+      }
     }
 
     function openContactModal(subjectNote = '') {
@@ -640,9 +1098,9 @@
 
     function matchesAge(age, range) {
       if (range === 'All') return true;
-      if (range === '18–21') return age >= 18 && age <= 21;
-      if (range === '22–25') return age >= 22 && age <= 25;
-      if (range === '26+') return age >= 26;
+      if (range === '18–23') return age >= 18 && age <= 23;
+      if (range === '24–30') return age >= 24 && age <= 30;
+      if (range === '31–40') return age >= 31 && age <= 40;
       return true;
     }
 
@@ -651,6 +1109,7 @@
       return allProfiles.filter(p => {
         if (!p.isApproved && !(currentUser && p.id === currentUser.id)) return false;
         if (state.country !== 'All Countries' && p.country !== state.country) return false;
+        if (state.city && state.city !== 'All Cities' && p.city !== state.city) return false;
         if (state.gender !== 'All' && p.gender !== state.gender) return false;
         if (state.lookingFor !== 'All' && p.lookingFor !== state.lookingFor) return false;
         if (!matchesAge(p.age, state.ageRange)) return false;
@@ -680,7 +1139,12 @@
     }
 
     function render() {
-      renderPillGroup('countryPills', COUNTRIES, state.country, val => { state.country = val; render(); });
+      renderPillGroup('countryPills', COUNTRIES, state.country, val => { state.country = val; state.city = 'All Cities'; swipeIndex = 0; render(); });
+      document.querySelectorAll('#countryPills button').forEach(btn => {
+        const val = btn.dataset.value;
+        const badge = val === 'All Countries' ? '🌍' : (FLAG_BADGES[val] || '');
+        if (badge) btn.innerHTML = `${badge} <span>${escapeHtml(val)}</span>`;
+      });
       renderPillGroup('genderPills', GENDERS, state.gender, val => { state.gender = val; render(); });
       renderPillGroup('lookingPills', LOOKING_FOR, state.lookingFor, val => { state.lookingFor = val; render(); });
       renderPillGroup('agePills', AGE_RANGES, state.ageRange, val => { state.ageRange = val; render(); });
@@ -722,7 +1186,7 @@
             ${avatarMarkup(p)}
             <div class="min-w-0 flex-1">
               <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
-                ${p.isFeatured ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">★ FEATURED</span>` : ''}
+                ${p.isFeatured ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-gradient-to-r from-amber-200 to-yellow-200 text-amber-950 border border-amber-300">👑 VIP</span>` : ''}
                 ${isPendingOwn ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-100 text-orange-800">PENDING OWNER REVIEW</span>` : ''}
                 <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-50 text-rose-700">${escapeHtml(p.lookingFor)}</span>
                 <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-gray-100 text-gray-600">18+</span>
@@ -742,6 +1206,193 @@
       grid.querySelectorAll('.profile-card').forEach(card => {
         card.addEventListener('click', () => openDetailModal(card.dataset.id));
       });
+
+      renderCityQuickBar();
+      const isSwipe = viewMode === 'swipe';
+      document.getElementById('cardsGrid').classList.toggle('hidden', isSwipe || list.length === 0);
+      document.getElementById('swipeSection').classList.toggle('hidden', !isSwipe || list.length === 0);
+      document.getElementById('modeGridBtn').className = isSwipe
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold text-gray-600 hover:text-gray-900 transition'
+        : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-gray-900 shadow-sm transition';
+      document.getElementById('modeSwipeBtn').className = isSwipe
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-rose-600 shadow-sm transition'
+        : 'px-3 py-1.5 rounded-lg text-xs font-bold text-gray-600 hover:text-gray-900 transition';
+      if (isSwipe) renderSwipeCard(list);
+    }
+
+    function renderCityQuickBar() {
+      const bar = document.getElementById('cityQuickBar');
+      if (!bar) return;
+      const scope = state.country === 'All Countries'
+        ? allProfiles
+        : allProfiles.filter(p => p.country === state.country);
+      const cityCounts = {};
+      scope.forEach(p => {
+        const c = (p.city || '').trim();
+        if (c) cityCounts[c] = (cityCounts[c] || 0) + 1;
+      });
+      const cities = Object.keys(cityCounts).sort();
+      if (cities.length === 0) {
+        bar.classList.add('hidden');
+        return;
+      }
+      bar.classList.remove('hidden');
+      const items = ['All Cities', ...cities];
+      bar.innerHTML = `<span class="text-[11px] font-bold text-gray-500 shrink-0 mr-1">📍 Cities:</span>` + items.map(city => {
+        const active = state.city === city;
+        const countLabel = city === 'All Cities' ? '' : ` (${cityCounts[city]})`;
+        return `<button type="button" data-city="${escapeHtml(city)}" class="city-pill shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold border transition ${active ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-gray-700 border-gray-200 hover:border-rose-300'}">${escapeHtml(city)}${countLabel}</button>`;
+      }).join('');
+      bar.querySelectorAll('.city-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.city = btn.dataset.city;
+          swipeIndex = 0;
+          render();
+        });
+      });
+    }
+
+    function renderSwipeCard(list) {
+      const deck = document.getElementById('swipeDeck');
+      if (!deck) return;
+      if (list.length === 0) {
+        deck.innerHTML = '';
+        return;
+      }
+      if (swipeIndex >= list.length) swipeIndex = 0;
+      const p = list[swipeIndex];
+      const alreadyLiked = likedIds.includes(p.id);
+
+      deck.innerHTML = `
+        <div id="activeSwipeCard" class="swipe-card bg-white rounded-3xl border border-rose-200 shadow-xl overflow-hidden select-none cursor-grab active:cursor-grabbing">
+          <div class="relative bg-rose-50 h-72 flex items-center justify-center overflow-hidden">
+            ${p.avatarUrl
+              ? `<img src="${escapeHtml(p.avatarUrl)}" alt="${escapeHtml(p.name)}" class="w-full h-full object-cover pointer-events-none" />`
+              : `<svg viewBox="0 0 100 100" class="w-40 h-40 opacity-90" aria-hidden="true"><rect width="100" height="100" rx="20" fill="#ffe4e6"/><circle cx="50" cy="38" r="16" fill="#fb7185"/><path d="M22 88c3-17 14-26 28-26s25 9 28 26" fill="#fb7185"/></svg>`
+            }
+            <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+              ${p.isFeatured ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-300 text-amber-950 shadow">👑 VIP</span>` : ''}
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-600 text-white shadow">18+</span>
+            </div>
+            <div class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-black/55 text-white backdrop-blur-sm">
+              ${swipeIndex + 1} / ${list.length}
+            </div>
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-4 text-white">
+              <div class="text-xl font-extrabold flex items-center gap-1.5">${escapeHtml(p.name)}, ${p.age} ${FLAG_BADGES[p.country] || ''}</div>
+              <div class="text-xs text-white/90">📍 ${escapeHtml(p.city)}, ${escapeHtml(p.country)} • ${escapeHtml(p.lookingFor)}</div>
+            </div>
+          </div>
+          <div class="p-4">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold text-gray-800">${escapeHtml(p.hobby)}</span>
+              ${alreadyLiked ? `<span class="text-[11px] font-bold text-rose-600">❤️ Liked</span>` : ''}
+            </div>
+            <p class="text-xs text-gray-600 leading-relaxed line-clamp-3">${escapeHtml(p.bio)}</p>
+          </div>
+        </div>
+      `;
+
+      const card = document.getElementById('activeSwipeCard');
+      let startX = 0, currentX = 0, dragging = false;
+      const onStart = x => { dragging = true; startX = x; card.style.transition = 'none'; };
+      const onMove = x => {
+        if (!dragging) return;
+        currentX = x - startX;
+        card.style.transform = `translateX(${currentX}px) rotate(${currentX * 0.04}deg)`;
+      };
+      const onEnd = () => {
+        if (!dragging) return;
+        dragging = false;
+        card.style.transition = 'transform 0.25s ease, opacity 0.25s ease';
+        if (currentX > 85) triggerSwipe('like');
+        else if (currentX < -85) triggerSwipe('pass');
+        else card.style.transform = '';
+        currentX = 0;
+      };
+      card.addEventListener('touchstart', e => onStart(e.touches[0].clientX), { passive: true });
+      card.addEventListener('touchmove', e => onMove(e.touches[0].clientX), { passive: true });
+      card.addEventListener('touchend', onEnd);
+      card.addEventListener('mousedown', e => onStart(e.clientX));
+      window.addEventListener('mousemove', e => onMove(e.clientX));
+      window.addEventListener('mouseup', onEnd, { once: true });
+    }
+
+    function triggerSwipe(action) {
+      const list = getVisibleProfiles();
+      if (list.length === 0) return;
+      const p = list[swipeIndex % list.length];
+      const card = document.getElementById('activeSwipeCard');
+      if (action === 'like') {
+        if (!likedIds.includes(p.id)) {
+          likedIds.push(p.id);
+          try { localStorage.setItem('tf_liked_ids', JSON.stringify(likedIds)); } catch (_) {}
+        }
+        showToast(`❤️ Liked ${p.name}! Tap 👑 to connect via Owner.`);
+        if (card) card.classList.add('swipe-right');
+      } else {
+        if (card) card.classList.add('swipe-left');
+      }
+      setTimeout(() => {
+        swipeIndex = (swipeIndex + 1) % list.length;
+        renderSwipeCard(list);
+      }, 220);
+    }
+
+    function openLocationModal() {
+      const dir = document.getElementById('locationDirectory');
+      const grouped = {};
+      allProfiles.forEach(p => {
+        if (!grouped[p.country]) grouped[p.country] = {};
+        const city = (p.city || 'Other').trim();
+        grouped[p.country][city] = (grouped[p.country][city] || 0) + 1;
+      });
+      const countries = Object.keys(grouped).sort();
+      if (countries.length === 0) {
+        dir.innerHTML = `<div class="text-center py-8 text-sm text-gray-500">No approved members with locations yet. Once the Owner approves profiles, countries and cities will appear here automatically.</div>`;
+      } else {
+        dir.innerHTML = countries.map(country => {
+          const cities = Object.keys(grouped[country]).sort();
+          const total = cities.reduce((s, c) => s + grouped[country][c], 0);
+          return `
+            <div class="border border-rose-100 rounded-2xl p-3.5 bg-rose-50/30">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <button type="button" data-loc-country="${escapeHtml(country)}" class="loc-country-btn flex items-center gap-2 text-sm font-extrabold text-gray-900 hover:text-rose-600">
+                  ${FLAG_BADGES[country] || '🌍'} <span>${escapeHtml(country)}</span>
+                  <span class="text-xs font-semibold text-gray-500">(${total})</span>
+                </button>
+                <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(country)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-sky-600 hover:underline">Map ↗</a>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${cities.map(city => `
+                  <button type="button" data-loc-country="${escapeHtml(country)}" data-loc-city="${escapeHtml(city)}" class="loc-city-btn px-2.5 py-1 rounded-full bg-white border border-rose-200 text-xs font-semibold text-gray-700 hover:bg-rose-600 hover:text-white hover:border-rose-600 transition">
+                    📍 ${escapeHtml(city)} (${grouped[country][city]})
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        dir.querySelectorAll('.loc-country-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.country = btn.dataset.locCountry;
+            state.city = 'All Cities';
+            swipeIndex = 0;
+            document.getElementById('locationModal').classList.add('hidden');
+            render();
+          });
+        });
+        dir.querySelectorAll('.loc-city-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.country = btn.dataset.locCountry;
+            state.city = btn.dataset.locCity;
+            swipeIndex = 0;
+            document.getElementById('locationModal').classList.add('hidden');
+            render();
+          });
+        });
+      }
+      document.getElementById('locationModal').classList.remove('hidden');
     }
 
     function openAdminModal() {
@@ -763,7 +1414,7 @@
                     ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Approved</span>`
                     : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-red-700">Pending Review</span>`
                   }
-                  ${p.isFeatured ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">Featured</span>` : ''}
+                  ${p.isFeatured ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-200 text-amber-950">👑 VIP</span>` : ''}
                 </div>
                 <div class="text-xs text-gray-500">${escapeHtml(p.city)}, ${escapeHtml(p.country)} • ${escapeHtml(p.gender)} • ${escapeHtml(p.lookingFor)}</div>
                 <div class="text-xs text-gray-700 mt-1"><strong>${escapeHtml(p.hobby)}:</strong> ${escapeHtml(p.bio)}</div>
@@ -774,7 +1425,7 @@
                 ? `<button data-act="approve" data-id="${escapeHtml(p.id)}" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700">Approve</button>`
                 : `<button data-act="unapprove" data-id="${escapeHtml(p.id)}" type="button" class="px-3 py-1.5 rounded-lg bg-gray-200 text-gray-800 text-xs font-semibold hover:bg-gray-300">Hide</button>`
               }
-              <button data-act="feature" data-id="${escapeHtml(p.id)}" data-val="${p.isFeatured ? '0' : '1'}" type="button" class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-900 text-xs font-semibold hover:bg-amber-200">${p.isFeatured ? 'Unfeature' : 'Feature'}</button>
+              <button data-act="feature" data-id="${escapeHtml(p.id)}" data-val="${p.isFeatured ? '0' : '1'}" type="button" class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-950 text-xs font-bold hover:bg-amber-200">${p.isFeatured ? 'Remove VIP' : 'Grant VIP 👑'}</button>
               <button data-act="reject" data-id="${escapeHtml(p.id)}" type="button" class="px-3 py-1.5 rounded-lg bg-red-50 text-red-700 text-xs font-semibold hover:bg-red-100">Reject / Delete</button>
             </div>
           </div>
@@ -825,7 +1476,7 @@
           ${avatarMarkup(p, 'w-20 h-20')}
           <div>
             <div class="flex flex-wrap items-center gap-1.5 mb-1">
-              ${p.isFeatured ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">★ FEATURED</span>` : ''}
+              ${p.isFeatured ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-gradient-to-r from-amber-200 to-yellow-200 text-amber-950 border border-amber-300">👑 VIP</span>` : ''}
               <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-50 text-rose-700">${escapeHtml(p.lookingFor)}</span>
               <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-gray-100 text-gray-600">18+</span>
             </div>
@@ -845,11 +1496,19 @@
             <p class="text-sm text-gray-700 leading-relaxed">${escapeHtml(p.bio)}</p>
           </div>
         </div>
+        <div class="mb-4 rounded-xl bg-gradient-to-r from-amber-50 to-yellow-50 border border-amber-200 p-3 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-xs font-extrabold text-amber-950">👑 VIP €19.99 (6 Mo) • Lifetime €49.99</div>
+            <div class="text-[11px] text-amber-800 leading-snug mt-0.5">💬 Talk directly, arrange private video calls &amp; enjoy fun, genuine moments with your chosen partner through VIP Membership (by mutual consent).</div>
+          </div>
+          <button id="detailVipBtn" type="button" class="shrink-0 px-3 py-1.5 rounded-lg bg-amber-500 text-amber-950 text-xs font-bold hover:bg-amber-400">Get VIP</button>
+        </div>
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             ${canEdit ? `<button id="editProfileBtn" type="button" class="px-3.5 py-2 rounded-lg border border-gray-200 text-xs font-semibold text-gray-700 hover:bg-gray-50">Edit</button>` : ''}
+            ${canEdit ? `<button id="toggleHideProfileBtn" type="button" class="px-3 py-2 rounded-lg border border-amber-200 bg-amber-50 text-xs font-semibold text-amber-900 hover:bg-amber-100">${p.isApproved ? '🙈 Hide Profile' : '👁️ Hidden (Ask Owner to Show)'}</button>` : ''}
             ${canEdit ? `<button id="deleteProfileBtn" type="button" class="px-3 py-2 rounded-lg text-xs font-medium text-red-600 hover:bg-red-50">Delete</button>` : ''}
-            ${!canEdit ? `<button id="reportBtn" type="button" class="px-3 py-2 rounded-lg text-xs font-medium text-red-600 hover:bg-red-50">Report</button>` : ''}
+            ${!canEdit ? `<button id="reportBtn" type="button" class="px-3 py-2 rounded-lg border border-red-200 bg-red-50 text-xs font-bold text-red-700 hover:bg-red-100">🚨 Report Fraud</button>` : ''}
           </div>
           <button id="connectOwnerBtn" type="button" class="px-4 py-2 rounded-lg brand-gradient text-white text-xs font-semibold hover:opacity-95 transition">
             Contact Owner to Connect
@@ -857,6 +1516,14 @@
         </div>
       `;
       document.getElementById('detailModal').classList.remove('hidden');
+
+      const dVip = document.getElementById('detailVipBtn');
+      if (dVip) {
+        dVip.addEventListener('click', () => {
+          document.getElementById('detailModal').classList.add('hidden');
+          openVipModal();
+        });
+      }
 
       document.getElementById('connectOwnerBtn').addEventListener('click', () => {
         document.getElementById('detailModal').classList.add('hidden');
@@ -876,6 +1543,27 @@
         editBtn.addEventListener('click', () => {
           document.getElementById('detailModal').classList.add('hidden');
           openEditorModal(p);
+        });
+      }
+
+      const hideBtn = document.getElementById('toggleHideProfileBtn');
+      if (hideBtn) {
+        hideBtn.addEventListener('click', async () => {
+          if (!sb || !currentUser) return;
+          if (!p.isApproved) {
+            document.getElementById('detailModal').classList.add('hidden');
+            openContactModal('Your profile is currently hidden (Private Mode). Contact the Owner to make it visible again whenever you are ready.');
+            return;
+          }
+          const { error } = await sb.from('profiles').update({ is_approved: false }).eq('id', currentUser.id);
+          if (error) {
+            document.getElementById('detailModal').classList.add('hidden');
+            openContactModal('To hide your profile immediately, send a quick message to the Owner on Telegram or Email.');
+            return;
+          }
+          document.getElementById('detailModal').classList.add('hidden');
+          await refreshSessionAndData();
+          showToast('🙈 Your profile is now hidden! You can still browse & enjoy privately.');
         });
       }
 
@@ -912,17 +1600,35 @@
 
       document.getElementById('editorTitle').textContent = profile ? 'Edit My Profile' : 'Apply to Join (18+)';
       document.getElementById('editName').value = profile ? profile.name : '';
-      document.getElementById('editAge').value = profile ? profile.age : 22;
+      const meta = (currentUser && currentUser.user_metadata) || {};
+      document.getElementById('editName').value = profile ? profile.name : (meta.full_name || '');
+      document.getElementById('editAge').value = profile ? profile.age : (meta.age || 22);
       document.getElementById('editCity').value = profile ? profile.city : '';
-      document.getElementById('editCountry').value = profile ? profile.country : 'Switzerland';
-      document.getElementById('editGender').value = profile ? profile.gender : 'Women';
-      document.getElementById('editLookingFor').value = profile ? profile.lookingFor : 'Friendship';
+      document.getElementById('editCountry').value = profile ? profile.country : (meta.country || 'Switzerland');
+      document.getElementById('editGender').value = profile ? profile.gender : (meta.gender || 'Women');
+      document.getElementById('editLookingFor').value = profile ? profile.lookingFor : (meta.looking_for || 'Dating / Partner');
       document.getElementById('editHobby').value = profile ? profile.hobby : '';
       document.getElementById('editBio').value = profile ? profile.bio : '';
       document.getElementById('editConsent').checked = !!profile;
 
       updateAvatarPreview(previewDataUrl);
       document.getElementById('editorModal').classList.remove('hidden');
+    }
+
+    let captchaAnswer = 7;
+    function generateCaptcha() {
+      const a = Math.floor(Math.random() * 8) + 2;
+      const b = Math.floor(Math.random() * 8) + 1;
+      captchaAnswer = a + b;
+      const qEl = document.getElementById('captchaQuestion');
+      const iEl = document.getElementById('captchaInput');
+      if (qEl) qEl.textContent = `${a} + ${b} = ?`;
+      if (iEl) iEl.value = '';
+    }
+
+    function openVipModal() {
+      setupOwnerContactLinks();
+      document.getElementById('vipModal').classList.remove('hidden');
     }
 
     function openAuthModal(mode = 'login') {
@@ -934,9 +1640,11 @@
       document.getElementById('tabSignup').className = isSignup
         ? 'flex-1 py-1.5 text-xs font-semibold rounded-lg bg-white text-gray-900 shadow-sm'
         : 'flex-1 py-1.5 text-xs font-semibold rounded-lg text-gray-600';
+      document.getElementById('signupExtraFields').classList.toggle('hidden', !isSignup);
       document.getElementById('signupConsentWrap').classList.toggle('hidden', !isSignup);
-      document.getElementById('authSubmitBtn').textContent = isSignup ? 'Create Account (18+)' : 'Log In';
+      document.getElementById('authSubmitBtn').textContent = isSignup ? 'Create Account (18+) 🔥' : 'Log In';
       document.getElementById('authError').classList.add('hidden');
+      if (isSignup) generateCaptcha();
       document.getElementById('authModal').classList.remove('hidden');
     }
 
@@ -962,7 +1670,8 @@
     }
 
     function resetAllFilters() {
-      state = { country: 'All Countries', gender: 'All', lookingFor: 'All', ageRange: 'All', featuredOnly: false, search: '' };
+      state = { country: 'All Countries', city: 'All Cities', gender: 'All', lookingFor: 'All', ageRange: 'All', featuredOnly: false, search: '' };
+      swipeIndex = 0;
       document.getElementById('searchInput').value = '';
       render();
     }
@@ -1025,15 +1734,57 @@
       const email = document.getElementById('authEmail').value.trim();
       const password = document.getElementById('authPassword').value;
 
-      if (authMode === 'signup' && !document.getElementById('consentAge').checked) {
-        errBox.textContent = 'Please confirm that you are 18+ and consent to Owner review.';
-        errBox.classList.remove('hidden');
-        return;
+      if (authMode === 'signup') {
+        const sName = document.getElementById('signupName').value.trim();
+        const sAge = parseInt(document.getElementById('signupAge').value, 10);
+        const sCaptcha = parseInt(document.getElementById('captchaInput').value, 10);
+        if (!sName) {
+          errBox.textContent = 'Please enter your full name / display name.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        if (isNaN(sAge) || sAge < 18 || sAge > 40) {
+          errBox.textContent = 'Member age must be between 18 and 40 years old.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        if (sCaptcha !== captchaAnswer) {
+          errBox.textContent = 'Captcha answer is incorrect. Please try again.';
+          errBox.classList.remove('hidden');
+          generateCaptcha();
+          return;
+        }
+        if (!document.getElementById('consentAge').checked) {
+          errBox.textContent = 'Please confirm that you are 18+ and consent to Owner review.';
+          errBox.classList.remove('hidden');
+          return;
+        }
       }
 
       try {
         if (authMode === 'signup') {
-          const { error } = await sb.auth.signUp({ email, password });
+          const fullName = document.getElementById('signupName').value.trim();
+          const age = parseInt(document.getElementById('signupAge').value, 10);
+          const gender = document.getElementById('signupGender').value;
+          const country = document.getElementById('signupCountry').value;
+          const preferredCountry = document.getElementById('signupTargetCountry').value;
+          const lookingFor = document.getElementById('signupLookingFor').value;
+          const { error } = await sb.auth.signUp({
+            email,
+            password,
+            options: {
+              data: {
+                full_name: fullName,
+                age,
+                gender,
+                country,
+                preferred_country: preferredCountry,
+                looking_for: lookingFor,
+                verified_18_plus: true,
+                video_call_interest: document.getElementById('signupVideoCallConsent').checked
+              }
+            }
+          });
           if (error) throw error;
           document.getElementById('authModal').classList.add('hidden');
           showToast('Account created! Please log in and submit your profile.');
@@ -1113,7 +1864,82 @@
       openInfoModal('Terms of Service', 'Strictly 18+. Uploading unauthorized photos of other people is prohibited. All introductions and questions are handled directly through the Owner.');
     });
 
-    ['closeContactModal', 'closeAdminModal', 'closeAuthModal', 'closeDetailModal', 'closeEditorModal', 'cancelEditorBtn', 'closeInfoModal'].forEach(id => {
+    document.getElementById('vipNavBtn').addEventListener('click', openVipModal);
+    document.getElementById('heroVipBtn').addEventListener('click', openVipModal);
+    document.getElementById('bannerVipBtn').addEventListener('click', openVipModal);
+    document.getElementById('editorVipBtn').addEventListener('click', () => {
+      document.getElementById('editorModal').classList.add('hidden');
+      openVipModal();
+    });
+    document.getElementById('refreshCaptchaBtn').addEventListener('click', generateCaptcha);
+    document.getElementById('reportScamBannerBtn').addEventListener('click', () => {
+      openContactModal('To report fraud, a fake profile, or suspicious activity, please message the Owner immediately on Telegram or Email with the member name or details. Action will be taken after review.');
+    });
+    document.getElementById('submitReviewBtn').addEventListener('click', () => {
+      openContactModal('Submit an Anonymous Review: send your honest feedback to the Owner on Telegram or Email. Your name and profile will stay hidden when published.');
+    });
+
+    // Plan selection inside VIP modal
+    document.querySelectorAll('.vip-plan-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedVipPlan = btn.dataset.plan;
+        document.querySelectorAll('.vip-plan-btn').forEach(b => {
+          b.classList.toggle('border-amber-400', b === btn && btn.id === 'plan6mBtn');
+          b.classList.toggle('border-rose-400', b === btn && btn.id === 'planLifeBtn');
+          b.classList.toggle('border-gray-200', b !== btn);
+        });
+        updateVipLinks();
+      });
+    });
+
+    // Payment method selection inside VIP modal
+    document.querySelectorAll('.pay-method-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedPayMethod = btn.dataset.pay;
+        document.querySelectorAll('.pay-method-btn').forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('border-amber-400', active);
+          b.classList.toggle('bg-amber-50', active);
+          b.classList.toggle('text-gray-900', active);
+          b.classList.toggle('border-gray-200', !active);
+          b.classList.toggle('bg-white', !active);
+          b.classList.toggle('text-gray-700', !active);
+        });
+        updateVipLinks();
+      });
+    });
+
+    // Welcome Ad Popup (shows once per browser session)
+    const welcomeAd = document.getElementById('welcomeAdModal');
+    function dismissWelcomeAd() {
+      welcomeAd.classList.add('hidden');
+      try { sessionStorage.setItem('welcome_ad_seen', '1'); } catch (_) {}
+    }
+    document.getElementById('closeWelcomeAd').addEventListener('click', dismissWelcomeAd);
+    document.getElementById('welcomeExploreBtn').addEventListener('click', dismissWelcomeAd);
+    document.getElementById('welcomeVipBtn').addEventListener('click', () => {
+      dismissWelcomeAd();
+      openVipModal();
+    });
+    try {
+      if (!sessionStorage.getItem('welcome_ad_seen')) {
+        setTimeout(() => welcomeAd.classList.remove('hidden'), 600);
+      }
+    } catch (_) {}
+
+    document.getElementById('modeGridBtn').addEventListener('click', () => { viewMode = 'grid'; render(); });
+    document.getElementById('modeSwipeBtn').addEventListener('click', () => { viewMode = 'swipe'; swipeIndex = 0; render(); });
+    document.getElementById('openLocationBtn').addEventListener('click', openLocationModal);
+    document.getElementById('swipePassBtn').addEventListener('click', () => triggerSwipe('pass'));
+    document.getElementById('swipeLikeBtn').addEventListener('click', () => triggerSwipe('like'));
+    document.getElementById('swipeConnectBtn').addEventListener('click', () => {
+      const list = getVisibleProfiles();
+      if (list.length === 0) return;
+      const p = list[swipeIndex % list.length];
+      openContactModal(`Want to connect with ${p.name} (${p.city}, ${p.country})? Contact the Owner on Telegram or Email for an introduction.`);
+    });
+
+    ['closeContactModal', 'closeAdminModal', 'closeAuthModal', 'closeVipModal', 'closeLocationModal', 'closeDetailModal', 'closeEditorModal', 'cancelEditorBtn', 'closeInfoModal'].forEach(id => {
       document.getElementById(id).addEventListener('click', () => {
         ['contactModal', 'adminModal', 'authModal', 'detailModal', 'editorModal', 'infoModal'].forEach(m => {
           document.getElementById(m).classList.add('hidden');
