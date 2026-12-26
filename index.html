@@ -11,42 +11,52 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     * { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-    body { background: #f8f9fb; color: #111827; }
+    body { background: #fbf9fc; color: #111827; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .card-shadow { box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05); }
-    .card-shadow:hover { box-shadow: 0 8px 24px rgba(15, 23, 42, 0.09); }
-    .modal-backdrop { background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(4px); }
-    .pill-active { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .card-shadow { box-shadow: 0 3px 14px rgba(244, 63, 94, 0.06), 0 1px 4px rgba(15, 23, 42, 0.04); }
+    .card-shadow:hover { box-shadow: 0 10px 28px rgba(244, 63, 94, 0.12), 0 2px 8px rgba(15, 23, 42, 0.06); }
+    .modal-backdrop { background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(5px); }
+    .pill-active { background: linear-gradient(135deg, #ec4899, #f43f5e); color: #ffffff; border-color: transparent; }
     .pill-idle { background: #ffffff; color: #374151; border-color: #e5e7eb; }
-    .pill-idle:hover { border-color: #cbd5e1; background: #f9fafb; }
+    .pill-idle:hover { border-color: #f9a8d4; background: #fff1f2; }
     .toggle-track { transition: background-color 0.2s ease; }
     .toggle-thumb { transition: transform 0.2s ease; }
+    .brand-gradient { background: linear-gradient(135deg, #ec4899 0%, #f43f5e 50%, #fb7185 100%); }
+    .hero-bg { background: radial-gradient(circle at top center, #ffe4e6 0%, #fdf2f8 38%, #fbf9fc 80%); }
   </style>
 </head>
 <body class="min-h-screen antialiased">
 
   <!-- Top Navbar -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-gray-200/80">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-rose-100">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-15 py-2.5 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 shrink-0">
-        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-pink-500 to-rose-500 flex items-center justify-center shadow-sm">
-          <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <div class="w-9 h-9 rounded-xl brand-gradient flex items-center justify-center shadow-md shadow-rose-200">
+          <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
           </svg>
         </div>
         <div class="leading-tight">
-          <div class="text-sm font-bold text-gray-900">True Friends</div>
-          <div id="modeLabel" class="text-[11px] text-gray-500">Demo Preview</div>
+          <div class="text-sm font-extrabold text-gray-900 tracking-tight">True Friends</div>
+          <div id="modeLabel" class="text-[11px] font-medium text-rose-500">Connecting...</div>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="adminPanelBtn" type="button" class="hidden relative inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-amber-100 text-amber-900 border border-amber-200 hover:bg-amber-200 transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+          </svg>
+          <span>Admin</span>
+          <span id="pendingBadge" class="hidden px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-red-600 text-white leading-none">0</span>
+        </button>
+
         <button id="authActionBtn" type="button" class="text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-lg bg-gray-900 text-white hover:bg-gray-800 transition">
           Log In
         </button>
-        <button id="myProfileBtn" type="button" class="text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg border border-gray-200 text-gray-700 hover:bg-gray-50 transition">
-          + Add Profile
+        <button id="myProfileBtn" type="button" class="text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-lg brand-gradient text-white shadow-sm hover:opacity-95 transition">
+          Join Now
         </button>
         <button id="logoutBtn" type="button" class="hidden text-xs font-medium px-2.5 py-1.5 rounded-lg text-gray-600 hover:bg-gray-100 transition">
           Log Out
@@ -55,33 +65,45 @@
     </div>
   </header>
 
-  <!-- Connection Status Banner -->
-  <div id="demoBanner" class="bg-amber-50 border-b border-amber-200/80 px-4 py-2 text-center text-xs text-amber-900">
-    <strong>Demo Mode:</strong> Paste your <code class="bg-amber-100 px-1 rounded">SUPABASE_URL</code> and <code class="bg-amber-100 px-1 rounded">SUPABASE_ANON_KEY</code> at the top of the script to enable live sign-up, photo uploads, and database storage.
-  </div>
-
   <!-- Hero Section -->
-  <section class="bg-gradient-to-b from-white to-[#f8f9fb] border-b border-gray-100">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 pt-8 pb-7 text-center">
-      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-4 border border-indigo-100">
-        <span id="heroDot" class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
-        <span id="heroBadgeText">18+ Only • Community Moderated</span>
+  <section class="hero-bg border-b border-rose-100/80">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 pt-9 pb-8 text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white text-rose-600 text-xs font-bold mb-4 border border-rose-200 shadow-sm">
+        <span class="px-1.5 py-0.5 rounded bg-rose-600 text-white text-[10px] font-extrabold">18+</span>
+        <span>Adults Only • Owner Approved • Safe Community</span>
       </div>
-      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-gray-900 mb-3">
-        Find Your True Friends &amp; Meetup
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-gray-900 mb-3 leading-tight">
+        Find Your <span class="text-transparent bg-clip-text brand-gradient">True Friends</span> &amp; Meetup
       </h1>
-      <p class="text-sm sm:text-base text-gray-500 max-w-xl mx-auto mb-6">
-        Consent-based profiles where members sign up, upload their own photo, and connect after approval.
+      <p class="text-sm sm:text-base text-gray-600 max-w-xl mx-auto mb-6">
+        Real consent-based profiles reviewed personally by the Owner. Strictly 18+ only — connect respectfully through owner-assisted introductions.
       </p>
+
+      <!-- Mini Trust Icons -->
+      <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-medium text-gray-600 mb-6">
+        <span class="inline-flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-rose-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          Owner Verified
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-rose-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+          Genuine Connections
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-rose-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          18+ Safe Space
+        </span>
+      </div>
+
       <div class="flex flex-wrap items-center justify-center gap-2.5">
-        <button id="browseBtn" type="button" class="px-4 py-2 rounded-lg bg-gray-900 text-white text-xs sm:text-sm font-semibold hover:bg-gray-800 transition shadow-sm">
+        <button id="browseBtn" type="button" class="px-5 py-2.5 rounded-xl bg-gray-900 text-white text-xs sm:text-sm font-semibold hover:bg-gray-800 transition shadow-sm">
           Browse Profiles
         </button>
-        <button id="heroCreateBtn" type="button" class="px-4 py-2 rounded-lg bg-white text-gray-700 text-xs sm:text-sm font-semibold border border-gray-300 hover:bg-gray-50 transition">
-          Create / Edit Profile
+        <button id="heroCreateBtn" type="button" class="px-5 py-2.5 rounded-xl brand-gradient text-white text-xs sm:text-sm font-semibold shadow-md shadow-rose-200 hover:opacity-95 transition">
+          Apply / Create Profile
         </button>
-        <button id="featuredBtn" type="button" class="px-4 py-2 rounded-lg bg-amber-400 text-gray-900 text-xs sm:text-sm font-semibold hover:bg-amber-300 transition shadow-sm">
-          Featured
+        <button id="heroContactBtn" type="button" class="px-5 py-2.5 rounded-xl bg-white text-rose-600 text-xs sm:text-sm font-semibold border border-rose-200 hover:bg-rose-50 transition">
+          Contact Owner
         </button>
       </div>
     </div>
@@ -91,10 +113,10 @@
   <main id="showcase" class="max-w-5xl mx-auto px-4 sm:px-6 py-7 pb-24">
     <div class="mb-4 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-1">
       <div>
-        <h2 class="text-lg sm:text-xl font-bold text-gray-900">Community Profile Showcase</h2>
+        <h2 class="text-lg sm:text-xl font-bold text-gray-900">Approved Member Showcase</h2>
         <p id="resultsSubtitle" class="text-xs sm:text-sm text-gray-500">Loading profiles...</p>
       </div>
-      <button id="resetFiltersBtn" type="button" class="hidden self-start sm:self-auto text-xs font-medium text-blue-600 hover:text-blue-700 underline">
+      <button id="resetFiltersBtn" type="button" class="hidden self-start sm:self-auto text-xs font-semibold text-rose-600 hover:text-rose-700 underline">
         Reset filters
       </button>
     </div>
@@ -103,7 +125,7 @@
     <div id="countryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-3"></div>
 
     <!-- Filter Panel -->
-    <div class="bg-white border border-gray-200 rounded-2xl p-3.5 sm:p-4 card-shadow mb-6 space-y-3.5">
+    <div class="bg-white border border-rose-100 rounded-2xl p-3.5 sm:p-4 card-shadow mb-6 space-y-3.5">
       <div class="relative">
         <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
@@ -111,8 +133,8 @@
         <input
           id="searchInput"
           type="text"
-          placeholder="Name, city, hobby..."
-          class="w-full pl-10 pr-4 py-2 text-sm rounded-xl border border-gray-200 bg-gray-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition"
+          placeholder="Search name, city, hobby..."
+          class="w-full pl-10 pr-4 py-2 text-sm rounded-xl border border-gray-200 bg-gray-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500/25 focus:border-rose-400 transition"
         />
       </div>
 
@@ -129,7 +151,7 @@
           </div>
 
           <div>
-            <div class="text-[11px] font-semibold text-gray-500 uppercase tracking-wide mb-1.5">Age</div>
+            <div class="text-[11px] font-semibold text-gray-500 uppercase tracking-wide mb-1.5">Age (18+)</div>
             <div id="agePills" class="flex flex-wrap gap-1.5"></div>
           </div>
         </div>
@@ -141,7 +163,7 @@
             type="button"
             role="switch"
             aria-checked="false"
-            class="toggle-track relative inline-flex h-6 w-11 items-center rounded-full bg-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+            class="toggle-track relative inline-flex h-6 w-11 items-center rounded-full bg-gray-200 focus:outline-none focus:ring-2 focus:ring-rose-500/30"
           >
             <span id="vipThumb" class="toggle-thumb inline-block h-4 w-4 transform translate-x-1 rounded-full bg-white shadow"></span>
           </button>
@@ -153,44 +175,133 @@
     <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
 
     <!-- Empty State -->
-    <div id="emptyState" class="hidden text-center py-14 px-4 bg-white border border-dashed border-gray-300 rounded-2xl">
-      <div class="text-base font-semibold text-gray-800 mb-1">No matching profiles found</div>
-      <p class="text-sm text-gray-500 mb-4">Try clearing your search or selecting All Countries.</p>
-      <button id="emptyResetBtn" type="button" class="px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-medium hover:bg-blue-700 transition">
-        Show All Profiles
-      </button>
+    <div id="emptyState" class="hidden text-center py-14 px-4 bg-white border border-dashed border-rose-200 rounded-2xl">
+      <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-rose-50 flex items-center justify-center text-rose-500">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+        </svg>
+      </div>
+      <div class="text-base font-bold text-gray-800 mb-1">No matching approved profiles</div>
+      <p class="text-sm text-gray-500 mb-4">Be the first to apply in this area, or check All Countries.</p>
+      <div class="flex flex-wrap justify-center gap-2">
+        <button id="emptyResetBtn" type="button" class="px-4 py-2 rounded-lg bg-gray-900 text-white text-sm font-medium hover:bg-gray-800 transition">
+          Show All Countries
+        </button>
+        <button id="emptyJoinBtn" type="button" class="px-4 py-2 rounded-lg brand-gradient text-white text-sm font-semibold hover:opacity-95 transition">
+          Apply Now (18+)
+        </button>
+      </div>
     </div>
 
-    <!-- Footer with Privacy & Terms -->
-    <footer class="mt-12 pt-6 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500">
-      <div>Only consenting adults (18+) may create profiles.</div>
+    <!-- Footer -->
+    <footer class="mt-12 pt-6 border-t border-rose-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500">
+      <div class="flex items-center gap-2">
+        <span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 font-bold text-[10px]">18+</span>
+        <span>Strictly for consenting adults. Every profile requires Owner approval.</span>
+      </div>
       <div class="flex items-center gap-4">
+        <button id="footerContactBtn" type="button" class="font-semibold text-rose-600 hover:text-rose-700 underline">Contact Owner</button>
         <button id="privacyBtn" type="button" class="hover:text-gray-800 underline">Privacy Policy</button>
-        <button id="termsBtn" type="button" class="hover:text-gray-800 underline">Terms of Service</button>
+        <button id="termsBtn" type="button" class="hover:text-gray-800 underline">Terms</button>
       </div>
     </footer>
   </main>
 
-  <!-- Floating Support Button -->
+  <!-- Floating Contact Owner Button -->
   <button
     id="contactBtn"
     type="button"
-    class="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-gray-900 text-white text-sm font-semibold shadow-lg hover:bg-gray-800 transition"
+    class="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-gray-900 text-white text-sm font-semibold shadow-xl hover:bg-gray-800 transition"
   >
-    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+    <svg class="w-4 h-4 text-rose-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
     </svg>
-    Safety &amp; Help
+    Contact Owner
   </button>
+
+  <!-- Contact Owner Modal (Telegram + Email) -->
+  <div id="contactModal" class="hidden fixed inset-0 z-40 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-rose-100 relative">
+      <button id="closeContactModal" type="button" aria-label="Close" class="absolute top-4 right-4 p-1.5 rounded-lg text-gray-400 hover:bg-gray-100 hover:text-gray-700">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div class="w-12 h-12 rounded-2xl brand-gradient flex items-center justify-center text-white mb-3 shadow-md shadow-rose-200">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+        </svg>
+      </div>
+      <h3 class="text-lg font-extrabold text-gray-900 mb-1">Contact the Owner</h3>
+      <p id="contactContextText" class="text-xs text-gray-500 mb-4 leading-relaxed">
+        Reach out directly to request an introduction, ask a question, or report any concern.
+      </p>
+
+      <div class="space-y-2.5">
+        <a id="telegramLink" href="https://t.me/Liamaiey" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between w-full px-4 py-3 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 hover:bg-sky-100 transition">
+          <div class="flex items-center gap-3">
+            <svg class="w-5 h-5 text-sky-500 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8l-1.68 7.92c-.12.56-.46.7-.92.43l-2.54-1.87-1.22 1.18c-.14.14-.25.25-.51.25l.18-2.58 4.7-4.25c.2-.18-.04-.28-.32-.1L8.52 13.3l-2.5-.78c-.54-.17-.55-.54.11-.8l9.78-3.77c.45-.17.85.1.73.85z"/>
+            </svg>
+            <div class="text-left">
+              <div class="text-xs font-bold">Telegram</div>
+              <div id="telegramLabel" class="text-[11px] text-sky-700">@Liamaiey</div>
+            </div>
+          </div>
+          <span class="text-xs font-semibold text-sky-700">Open →</span>
+        </a>
+
+        <a id="emailLink" href="mailto:Dropboxmegafilekey@gmail.com" class="flex items-center justify-between w-full px-4 py-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 hover:bg-rose-100 transition">
+          <div class="flex items-center gap-3">
+            <svg class="w-5 h-5 text-rose-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+            <div class="text-left">
+              <div class="text-xs font-bold">Email Owner</div>
+              <div id="emailLabel" class="text-[11px] text-rose-700">Dropboxmegafilekey@gmail.com</div>
+            </div>
+          </div>
+          <span class="text-xs font-semibold text-rose-700">Send →</span>
+        </a>
+      </div>
+
+      <p class="mt-4 text-[11px] text-center text-gray-400">18+ Only • Respectful communication required</p>
+    </div>
+  </div>
+
+  <!-- Admin Approval Panel Modal -->
+  <div id="adminModal" class="hidden fixed inset-0 z-40 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl border border-amber-200 relative max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between mb-4 shrink-0">
+        <div>
+          <h3 class="text-lg font-extrabold text-gray-900 flex items-center gap-2">
+            <span>Owner Approval Panel</span>
+            <span id="adminCountPill" class="px-2 py-0.5 text-xs font-bold rounded-full bg-red-100 text-red-700">0 pending</span>
+          </h3>
+          <p class="text-xs text-gray-500">Review member applications and Approve, Feature, or Reject them.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="refreshAdminBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-gray-200 text-gray-700 hover:bg-gray-50">Refresh</button>
+          <button id="closeAdminModal" type="button" aria-label="Close" class="p-1.5 rounded-lg text-gray-400 hover:bg-gray-100 hover:text-gray-700">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="adminList" class="overflow-y-auto space-y-3 pr-1 flex-1"></div>
+    </div>
+  </div>
 
   <!-- Auth Modal (Log In / Sign Up) -->
   <div id="authModal" class="hidden fixed inset-0 z-40 modal-backdrop flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-gray-100 relative">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-rose-100 relative">
       <button id="closeAuthModal" type="button" aria-label="Close" class="absolute top-4 right-4 p-1.5 rounded-lg text-gray-400 hover:bg-gray-100 hover:text-gray-700">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-        </svg>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
+
+      <div class="flex items-center gap-2 mb-4">
+        <span class="px-2 py-0.5 rounded bg-rose-600 text-white text-[10px] font-extrabold">18+ ONLY</span>
+        <span class="text-xs font-semibold text-gray-500">Member Access</span>
+      </div>
 
       <div class="flex gap-2 mb-5 bg-gray-100 p-1 rounded-xl">
         <button id="tabLogin" type="button" class="flex-1 py-1.5 text-xs font-semibold rounded-lg bg-white text-gray-900 shadow-sm">Log In</button>
@@ -200,20 +311,20 @@
       <form id="authForm" class="space-y-3">
         <div>
           <label for="authEmail" class="block text-xs font-medium text-gray-700 mb-1">Email</label>
-          <input id="authEmail" type="email" required placeholder="you@example.com" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/30" />
+          <input id="authEmail" type="email" required placeholder="you@example.com" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500/30" />
         </div>
         <div>
           <label for="authPassword" class="block text-xs font-medium text-gray-700 mb-1">Password</label>
-          <input id="authPassword" type="password" minlength="6" required placeholder="At least 6 characters" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/30" />
+          <input id="authPassword" type="password" minlength="6" required placeholder="At least 6 characters" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500/30" />
         </div>
         <div id="signupConsentWrap" class="hidden space-y-2 pt-1">
           <label class="flex items-start gap-2 text-xs text-gray-600 cursor-pointer">
-            <input id="consentAge" type="checkbox" class="mt-0.5 rounded border-gray-300 text-blue-600" />
-            <span>I confirm that I am 18 years or older and uploading only my own photo with my consent.</span>
+            <input id="consentAge" type="checkbox" class="mt-0.5 rounded border-gray-300 text-rose-600" />
+            <span>I confirm that I am <strong>18+ years old</strong>, uploading only my own photo with consent, and applying for Owner review.</span>
           </label>
         </div>
         <div id="authError" class="hidden text-xs text-red-600 bg-red-50 border border-red-100 rounded-lg p-2.5"></div>
-        <button id="authSubmitBtn" type="submit" class="w-full py-2.5 rounded-lg bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition">
+        <button id="authSubmitBtn" type="submit" class="w-full py-2.5 rounded-lg brand-gradient text-white text-sm font-semibold hover:opacity-95 transition">
           Log In
         </button>
       </form>
@@ -222,11 +333,9 @@
 
   <!-- Profile Detail Modal -->
   <div id="detailModal" class="hidden fixed inset-0 z-40 modal-backdrop flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-gray-100 relative">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-rose-100 relative">
       <button id="closeDetailModal" type="button" aria-label="Close" class="absolute top-4 right-4 p-1.5 rounded-lg text-gray-400 hover:bg-gray-100 hover:text-gray-700">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-        </svg>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
       <div id="detailContent"></div>
     </div>
@@ -234,49 +343,44 @@
 
   <!-- Add / Edit Profile Modal -->
   <div id="editorModal" class="hidden fixed inset-0 z-40 modal-backdrop flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-gray-100 relative max-h-[90vh] overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-rose-100 relative max-h-[90vh] overflow-y-auto">
       <button id="closeEditorModal" type="button" aria-label="Close" class="absolute top-4 right-4 p-1.5 rounded-lg text-gray-400 hover:bg-gray-100 hover:text-gray-700">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-        </svg>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
-      <h3 id="editorTitle" class="text-lg font-bold text-gray-900 mb-1">Create / Edit Profile</h3>
-      <p id="editorSubtitle" class="text-xs text-gray-500 mb-4">Only upload your own photo. Profiles appear publicly after moderator approval.</p>
+      <h3 id="editorTitle" class="text-lg font-bold text-gray-900 mb-1">Apply / Edit Profile</h3>
+      <p class="text-xs text-gray-500 mb-4">Your application will be sent to the Owner for review before appearing publicly.</p>
 
       <form id="editorForm" class="space-y-3">
-        <input type="hidden" id="editId" />
-
-        <!-- Avatar Upload -->
-        <div class="flex items-center gap-4 p-3 rounded-xl bg-gray-50 border border-gray-200/80">
-          <div id="avatarPreviewWrap" class="w-16 h-16 rounded-full overflow-hidden shrink-0 bg-blue-100 flex items-center justify-center"></div>
+        <div class="flex items-center gap-4 p-3 rounded-xl bg-rose-50/60 border border-rose-100">
+          <div id="avatarPreviewWrap" class="w-16 h-16 rounded-full overflow-hidden shrink-0 bg-rose-100 flex items-center justify-center"></div>
           <div class="min-w-0 flex-1">
-            <label for="editAvatarFile" class="inline-block px-3 py-1.5 rounded-lg bg-white border border-gray-300 text-xs font-semibold text-gray-700 hover:bg-gray-50 cursor-pointer">
-              Upload Photo
+            <label for="editAvatarFile" class="inline-block px-3 py-1.5 rounded-lg bg-white border border-rose-200 text-xs font-semibold text-rose-700 hover:bg-rose-50 cursor-pointer">
+              Upload Your Photo
             </label>
             <input id="editAvatarFile" type="file" accept="image/*" class="hidden" />
-            <p class="text-[11px] text-gray-500 mt-1">JPG/PNG, max 5MB. In Demo Mode, preview stays local.</p>
+            <p class="text-[11px] text-gray-500 mt-1">JPG/PNG, max 5MB. Only upload your own photo.</p>
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div class="sm:col-span-2">
             <label for="editName" class="block text-xs font-medium text-gray-700 mb-1">Display Name</label>
-            <input id="editName" type="text" required placeholder="e.g. Nadia R." class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/30" />
+            <input id="editName" type="text" required placeholder="e.g. Nadia R." class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500/30" />
           </div>
           <div>
-            <label for="editAge" class="block text-xs font-medium text-gray-700 mb-1">Age (18+)</label>
-            <input id="editAge" type="number" min="18" max="100" required value="22" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/30" />
+            <label for="editAge" class="block text-xs font-medium text-gray-700 mb-1">Age (18+ Only)</label>
+            <input id="editAge" type="number" min="18" max="100" required value="22" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500/30" />
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="editCity" class="block text-xs font-medium text-gray-700 mb-1">City / Village</label>
-            <input id="editCity" type="text" required placeholder="e.g. Zermatt" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/30" />
+            <input id="editCity" type="text" required placeholder="e.g. Zurich" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500/30" />
           </div>
           <div>
             <label for="editCountry" class="block text-xs font-medium text-gray-700 mb-1">Country</label>
-            <select id="editCountry" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30">
+            <select id="editCountry" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-rose-500/30">
               <option>Switzerland</option>
               <option>Germany</option>
               <option>France</option>
@@ -291,10 +395,10 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="editGender" class="block text-xs font-medium text-gray-700 mb-1">Gender</label>
-            <select id="editGender" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30">
+            <select id="editGender" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-rose-500/30">
               <option>Women</option>
               <option>Men</option>
               <option>Other</option>
@@ -302,40 +406,28 @@
           </div>
           <div>
             <label for="editLookingFor" class="block text-xs font-medium text-gray-700 mb-1">Looking For</label>
-            <select id="editLookingFor" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30">
+            <select id="editLookingFor" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-rose-500/30">
               <option>Friendship</option>
+              <option>Dating / Partner</option>
               <option>Networking</option>
               <option>Hobby Partner</option>
             </select>
           </div>
-          <div>
-            <label for="editColor" class="block text-xs font-medium text-gray-700 mb-1">Placeholder Color</label>
-            <select id="editColor" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30">
-              <option value="rose">Rose</option>
-              <option value="teal">Teal</option>
-              <option value="purple">Purple</option>
-              <option value="peach">Peach</option>
-              <option value="green">Green</option>
-              <option value="blue">Blue</option>
-              <option value="amber">Amber</option>
-              <option value="pink">Pink</option>
-            </select>
-          </div>
         </div>
 
         <div>
-          <label for="editHobby" class="block text-xs font-medium text-gray-700 mb-1">Hobbies</label>
-          <input id="editHobby" type="text" required placeholder="e.g. Hiking &amp; Photography" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/30" />
+          <label for="editHobby" class="block text-xs font-medium text-gray-700 mb-1">Hobbies &amp; Interests</label>
+          <input id="editHobby" type="text" required placeholder="e.g. Hiking &amp; Coffee" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500/30" />
         </div>
 
         <div>
-          <label for="editBio" class="block text-xs font-medium text-gray-700 mb-1">Bio</label>
-          <textarea id="editBio" rows="3" required placeholder="Write a short friendly bio..." class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/30"></textarea>
+          <label for="editBio" class="block text-xs font-medium text-gray-700 mb-1">Short Bio</label>
+          <textarea id="editBio" rows="3" required placeholder="Introduce yourself and what kind of connection you are looking for..." class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500/30"></textarea>
         </div>
 
         <label class="flex items-start gap-2 text-xs text-gray-600 cursor-pointer select-none pt-1">
-          <input id="editConsent" type="checkbox" required class="mt-0.5 rounded border-gray-300 text-blue-600 focus:ring-blue-500" />
-          <span>I confirm I am 18+, this is my own information/photo, and I agree to the Terms &amp; Privacy Policy.</span>
+          <input id="editConsent" type="checkbox" required class="mt-0.5 rounded border-gray-300 text-rose-600 focus:ring-rose-500" />
+          <span>I confirm I am <strong>18+ years old</strong>, this is my own info &amp; photo, and I agree to Owner moderation review.</span>
         </label>
 
         <div id="editorError" class="hidden text-xs text-red-600 bg-red-50 border border-red-100 rounded-lg p-2.5"></div>
@@ -344,8 +436,8 @@
           <button id="cancelEditorBtn" type="button" class="px-4 py-2 rounded-lg border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50">
             Cancel
           </button>
-          <button id="saveProfileBtn" type="submit" class="px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700">
-            Save Profile
+          <button id="saveProfileBtn" type="submit" class="px-4 py-2 rounded-lg brand-gradient text-white text-sm font-semibold hover:opacity-95">
+            Submit Application
           </button>
         </div>
       </form>
@@ -354,11 +446,9 @@
 
   <!-- Info Modal -->
   <div id="infoModal" class="hidden fixed inset-0 z-40 modal-backdrop flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-gray-100 relative">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-rose-100 relative">
       <button id="closeInfoModal" type="button" aria-label="Close" class="absolute top-4 right-4 p-1.5 rounded-lg text-gray-400 hover:bg-gray-100 hover:text-gray-700">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-        </svg>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
       <div id="infoModalContent"></div>
     </div>
@@ -369,20 +459,18 @@
 
   <script>
     // =========================================================================
-    // 👇 STEP 1: Paste your Supabase Project URL and Anon Public Key below 👇
+    // 👇 Supabase Connection (Already configured)
     // =========================================================================
     const SUPABASE_URL = 'https://nbrzkibmxdodgjsvzizd.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5icnpraWJteGRvZGdqc3Z6aXpkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzMDYxNzUsImV4cCI6MjExMzg4MjE3NX0.3xFAGjd3etgk4ljjnPln_cInJWvEW2KfkdnZARHI6is';
+
+    // 👇 Owner Settings (Replace with your own Email & Telegram Username)
+    const OWNER_ADMIN_EMAIL = 'Dropboxmegafilekey@gmail.com';
+    const OWNER_CONTACT_EMAIL = 'Dropboxmegafilekey@gmail.com';
+    const OWNER_TELEGRAM_USERNAME = 'Liamaiey'; // without @
     // =========================================================================
 
-    const IS_LIVE_CONFIGURED =
-      typeof SUPABASE_URL === 'string' &&
-      SUPABASE_URL.startsWith('https://') &&
-      typeof SUPABASE_ANON_KEY === 'string' &&
-      SUPABASE_ANON_KEY.length > 20 &&
-      !SUPABASE_ANON_KEY.includes('YOUR_SUPABASE');
-
-    const sb = (IS_LIVE_CONFIGURED && window.supabase)
+    const sb = window.supabase
       ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
       : null;
 
@@ -391,19 +479,8 @@
       'France', 'Denmark', 'Italy', 'Belgium', 'UK', 'US'
     ];
     const GENDERS = ['All', 'Women', 'Men', 'Other'];
-    const LOOKING_FOR = ['All', 'Friendship', 'Networking', 'Hobby Partner'];
+    const LOOKING_FOR = ['All', 'Friendship', 'Dating / Partner', 'Networking', 'Hobby Partner'];
     const AGE_RANGES = ['All', '18–21', '22–25', '26+'];
-
-    const AVATAR_THEMES = {
-      rose:   { bg: '#fee2e2', fg: '#f87171' },
-      teal:   { bg: '#ccfbf1', fg: '#2dd4bf' },
-      purple: { bg: '#ede9fe', fg: '#a78bfa' },
-      peach:  { bg: '#ffedd5', fg: '#fb923c' },
-      green:  { bg: '#dcfce7', fg: '#4ade80' },
-      blue:   { bg: '#dbeafe', fg: '#60a5fa' },
-      amber:  { bg: '#fef3c7', fg: '#fbbf24' },
-      pink:   { bg: '#fce7f3', fg: '#f472b6' }
-    };
 
     const FLAG_BADGES = {
       Switzerland: `<span title="Switzerland" class="inline-flex items-center justify-center w-4 h-3.5 rounded-[2px] bg-red-600 text-white text-[9px] font-bold leading-none">+</span>`,
@@ -418,33 +495,24 @@
       US:          `<span title="US" class="inline-block w-4 h-3 rounded-[2px] overflow-hidden align-middle" style="background:repeating-linear-gradient(#dc2626 0 2px,#fff 2px 4px)"></span>`
     };
 
-    const DEMO_PROFILES = [
-      { id: 'd1', name: 'Nadia R.', age: 22, city: 'Zermatt', country: 'Switzerland', gender: 'Women', lookingFor: 'Friendship', hobby: 'Hiking & Photography', bio: 'Loves alpine trails, landscape photography, and weekend coffee chats.', color: 'rose', avatarUrl: '', isFeatured: true, isApproved: true },
-      { id: 'd2', name: 'Tessa M.', age: 24, city: 'Interlaken', country: 'Switzerland', gender: 'Women', lookingFor: 'Friendship', hobby: 'Books & Baking', bio: 'Graphic designer who enjoys classic novels, sourdough baking, and lake walks.', color: 'teal', avatarUrl: '', isFeatured: true, isApproved: true },
-      { id: 'd3', name: 'Clara V.', age: 21, city: 'Montreux', country: 'Switzerland', gender: 'Women', lookingFor: 'Friendship', hobby: 'Music & Cycling', bio: 'Studies literature, plays acoustic guitar, and cycles along Lake Geneva.', color: 'purple', avatarUrl: '', isFeatured: false, isApproved: true },
-      { id: 'd4', name: 'Hanna K.', age: 23, city: 'Thun', country: 'Switzerland', gender: 'Women', lookingFor: 'Friendship', hobby: 'Art & Travel', bio: 'Painter and museum lover looking for creative friends for weekend trips.', color: 'peach', avatarUrl: '', isFeatured: true, isApproved: true },
-      { id: 'd5', name: 'Amelie D.', age: 25, city: 'Fribourg', country: 'Switzerland', gender: 'Women', lookingFor: 'Hobby Partner', hobby: 'Cooking & Yoga', bio: 'Environmental student who loves vegetarian recipes and morning yoga.', color: 'green', avatarUrl: '', isFeatured: false, isApproved: true },
-      { id: 'd6', name: 'Miriam L.', age: 22, city: 'Chur', country: 'Switzerland', gender: 'Women', lookingFor: 'Hobby Partner', hobby: 'Skiing & Board Games', bio: 'Outdoor enthusiast who enjoys winter sports and cozy game nights.', color: 'blue', avatarUrl: '', isFeatured: true, isApproved: true },
-      { id: 'd7', name: 'Lina B.', age: 24, city: 'Aarau', country: 'Switzerland', gender: 'Women', lookingFor: 'Networking', hobby: 'Gardening & Cinema', bio: 'Architecture student passionate about urban gardens and indie films.', color: 'amber', avatarUrl: '', isFeatured: false, isApproved: true },
-      { id: 'd8', name: 'Soraia P.', age: 23, city: 'Grindelwald', country: 'Switzerland', gender: 'Women', lookingFor: 'Friendship', hobby: 'Running & Languages', bio: 'Trail runner learning new languages and exploring Swiss mountain villages.', color: 'pink', avatarUrl: '', isFeatured: true, isApproved: true },
-      { id: 'd9', name: 'Jonas W.', age: 24, city: 'Munich', country: 'Germany', gender: 'Men', lookingFor: 'Networking', hobby: 'Cycling & Tech', bio: 'Software developer who enjoys group bike rides and open-source meetups.', color: 'blue', avatarUrl: '', isFeatured: false, isApproved: true },
-      { id: 'd10', name: 'Camille L.', age: 23, city: 'Lyon', country: 'France', gender: 'Women', lookingFor: 'Hobby Partner', hobby: 'Sketching & Coffee', bio: 'Illustrator looking for sketching buddies around parks and cafes.', color: 'purple', avatarUrl: '', isFeatured: true, isApproved: true }
-    ];
-
-    let profiles = [];
+    let allProfiles = [];
     let currentUser = null;
     let authMode = 'login';
     let selectedAvatarFile = null;
     let previewDataUrl = '';
-
     let state = {
-      country: 'Switzerland',
+      country: 'All Countries',
       gender: 'All',
       lookingFor: 'All',
       ageRange: 'All',
       featuredOnly: false,
       search: ''
     };
+
+    function isOwner() {
+      if (!currentUser || !currentUser.email) return false;
+      return currentUser.email.toLowerCase() === OWNER_ADMIN_EMAIL.toLowerCase();
+    }
 
     function escapeHtml(str) {
       return String(str ?? '').replace(/[&<>"']/g, s => ({
@@ -454,33 +522,15 @@
 
     function avatarMarkup(profile, sizeClass = 'w-16 h-16 sm:w-20 sm:h-20') {
       if (profile.avatarUrl) {
-        return `<img src="${escapeHtml(profile.avatarUrl)}" alt="${escapeHtml(profile.name)}" class="${sizeClass} rounded-full object-cover shrink-0 border border-gray-200" />`;
+        return `<img src="${escapeHtml(profile.avatarUrl)}" alt="${escapeHtml(profile.name)}" class="${sizeClass} rounded-2xl object-cover shrink-0 border border-rose-100" />`;
       }
-      const theme = AVATAR_THEMES[profile.color] || AVATAR_THEMES.blue;
       return `
-        <svg viewBox="0 0 100 100" class="${sizeClass} rounded-full shrink-0" aria-hidden="true">
-          <circle cx="50" cy="50" r="50" fill="${theme.bg}"/>
-          <circle cx="50" cy="38" r="16" fill="${theme.fg}"/>
-          <path d="M22 86c3-16 14-24 28-24s25 8 28 24" fill="${theme.fg}"/>
+        <svg viewBox="0 0 100 100" class="${sizeClass} rounded-2xl shrink-0 border border-rose-100" aria-hidden="true">
+          <rect width="100" height="100" fill="#ffe4e6"/>
+          <circle cx="50" cy="38" r="16" fill="#fb7185"/>
+          <path d="M22 88c3-17 14-26 28-26s25 9 28 26" fill="#fb7185"/>
         </svg>
       `;
-    }
-
-    function loadLocalDemoProfiles() {
-      try {
-        const saved = localStorage.getItem('meetup_live_demo_v1');
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-        }
-      } catch (e) {}
-      return DEMO_PROFILES.slice();
-    }
-
-    function saveLocalDemoProfiles() {
-      try {
-        localStorage.setItem('meetup_live_demo_v1', JSON.stringify(profiles));
-      } catch (e) {}
     }
 
     function mapDbRow(row) {
@@ -495,26 +545,42 @@
         hobby: row.hobby,
         bio: row.bio,
         avatarUrl: row.avatar_url || '',
-        color: 'blue',
         isFeatured: !!row.is_featured,
         isApproved: !!row.is_approved
       };
     }
 
+    function setupOwnerContactLinks() {
+      const cleanTg = OWNER_TELEGRAM_USERNAME.replace(/^@/, '');
+      const tgLink = document.getElementById('telegramLink');
+      const tgLabel = document.getElementById('telegramLabel');
+      tgLink.href = `https://t.me/${encodeURIComponent(cleanTg)}`;
+      tgLabel.textContent = `@${cleanTg}`;
+
+      const emLink = document.getElementById('emailLink');
+      const emLabel = document.getElementById('emailLabel');
+      emLink.href = `mailto:${OWNER_CONTACT_EMAIL}?subject=${encodeURIComponent('Find Your True Friends & Meetup — Inquiry')}`;
+      emLabel.textContent = OWNER_CONTACT_EMAIL;
+    }
+
+    function openContactModal(subjectNote = '') {
+      setupOwnerContactLinks();
+      const ctx = document.getElementById('contactContextText');
+      ctx.textContent = subjectNote
+        ? subjectNote
+        : 'Reach out directly to request an introduction, ask a question, or report any concern.';
+      document.getElementById('contactModal').classList.remove('hidden');
+    }
+
     async function refreshSessionAndData() {
+      setupOwnerContactLinks();
       if (!sb) {
-        document.getElementById('modeLabel').textContent = 'Demo Preview';
-        document.getElementById('demoBanner').classList.remove('hidden');
-        profiles = loadLocalDemoProfiles();
-        updateAuthUI();
+        document.getElementById('modeLabel').textContent = 'Offline Preview';
         render();
         return;
       }
 
-      document.getElementById('modeLabel').textContent = 'Live Mode';
-      document.getElementById('demoBanner').classList.add('hidden');
-      document.getElementById('heroDot').classList.replace('bg-indigo-500', 'bg-emerald-500');
-
+      document.getElementById('modeLabel').textContent = 'Live • 18+';
       try {
         const { data: { user } } = await sb.auth.getUser();
         currentUser = user || null;
@@ -531,11 +597,12 @@
           .order('is_featured', { ascending: false })
           .order('created_at', { ascending: false });
         if (error) throw error;
-        profiles = (data || []).map(mapDbRow);
+        allProfiles = (data || []).map(mapDbRow);
       } catch (e) {
-        showToast('Could not load profiles: ' + e.message);
-        profiles = [];
+        allProfiles = [];
       }
+
+      updatePendingBadge();
       render();
     }
 
@@ -543,23 +610,32 @@
       const authBtn = document.getElementById('authActionBtn');
       const logoutBtn = document.getElementById('logoutBtn');
       const myProfileBtn = document.getElementById('myProfileBtn');
-
-      if (!sb) {
-        authBtn.classList.add('hidden');
-        logoutBtn.classList.add('hidden');
-        myProfileBtn.textContent = '+ Add Sample';
-        return;
-      }
+      const adminBtn = document.getElementById('adminPanelBtn');
 
       if (currentUser) {
         authBtn.classList.add('hidden');
         logoutBtn.classList.remove('hidden');
         myProfileBtn.textContent = 'My Profile';
+        adminBtn.classList.toggle('hidden', !isOwner());
       } else {
         authBtn.classList.remove('hidden');
         logoutBtn.classList.add('hidden');
         myProfileBtn.textContent = 'Join Now';
+        adminBtn.classList.add('hidden');
       }
+    }
+
+    function updatePendingBadge() {
+      const pendingCount = allProfiles.filter(p => !p.isApproved).length;
+      const badge = document.getElementById('pendingBadge');
+      const pill = document.getElementById('adminCountPill');
+      if (isOwner() && pendingCount > 0) {
+        badge.textContent = String(pendingCount);
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+      pill.textContent = `${pendingCount} pending`;
     }
 
     function matchesAge(age, range) {
@@ -570,9 +646,10 @@
       return true;
     }
 
-    function getFilteredProfiles() {
+    function getVisibleProfiles() {
       const q = state.search.trim().toLowerCase();
-      return profiles.filter(p => {
+      return allProfiles.filter(p => {
+        if (!p.isApproved && !(currentUser && p.id === currentUser.id)) return false;
         if (state.country !== 'All Countries' && p.country !== state.country) return false;
         if (state.gender !== 'All' && p.gender !== state.gender) return false;
         if (state.lookingFor !== 'All' && p.lookingFor !== state.lookingFor) return false;
@@ -611,16 +688,15 @@
       const toggle = document.getElementById('vipToggle');
       const thumb = document.getElementById('vipThumb');
       toggle.setAttribute('aria-checked', String(state.featuredOnly));
-      toggle.classList.toggle('bg-blue-600', state.featuredOnly);
+      toggle.classList.toggle('bg-rose-500', state.featuredOnly);
       toggle.classList.toggle('bg-gray-200', !state.featuredOnly);
       thumb.classList.toggle('translate-x-6', state.featuredOnly);
       thumb.classList.toggle('translate-x-1', !state.featuredOnly);
 
-      const list = getFilteredProfiles();
+      const list = getVisibleProfiles();
       const locText = state.country === 'All Countries' ? 'all countries' : state.country;
-      const modeText = sb ? 'Approved community profiles' : 'Placeholder demo profiles';
       document.getElementById('resultsSubtitle').textContent =
-        `${modeText} (${list.length} ${list.length === 1 ? 'profile' : 'profiles'} in ${locText})`;
+        `18+ Owner-Approved profiles (${list.length} in ${locText})`;
 
       const isFiltered = state.country !== 'All Countries' || state.gender !== 'All' ||
         state.lookingFor !== 'All' || state.ageRange !== 'All' || state.featuredOnly || state.search.trim() !== '';
@@ -637,18 +713,19 @@
 
       empty.classList.add('hidden');
       grid.innerHTML = list.map(p => {
-        const isPendingOwn = sb && currentUser && p.id === currentUser.id && !p.isApproved;
+        const isPendingOwn = currentUser && p.id === currentUser.id && !p.isApproved;
         return `
           <article
             data-id="${escapeHtml(p.id)}"
-            class="profile-card cursor-pointer bg-white border border-gray-200/90 rounded-2xl p-4 card-shadow flex items-start gap-4 transition hover:-translate-y-0.5"
+            class="profile-card cursor-pointer bg-white border border-rose-100 rounded-2xl p-4 card-shadow flex items-start gap-4 transition hover:-translate-y-0.5"
           >
             ${avatarMarkup(p)}
             <div class="min-w-0 flex-1">
               <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
-                ${p.isFeatured ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 tracking-wide">FEATURED</span>` : ''}
-                ${isPendingOwn ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-100 text-orange-800">PENDING APPROVAL</span>` : ''}
-                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 text-blue-700">${escapeHtml(p.lookingFor)}</span>
+                ${p.isFeatured ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">★ FEATURED</span>` : ''}
+                ${isPendingOwn ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-100 text-orange-800">PENDING OWNER REVIEW</span>` : ''}
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-50 text-rose-700">${escapeHtml(p.lookingFor)}</span>
+                <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-gray-100 text-gray-600">18+</span>
               </div>
               <div class="flex items-center gap-1.5 text-sm sm:text-base font-bold text-gray-900">
                 <span class="truncate">${escapeHtml(p.name)}, ${p.age}</span>
@@ -667,18 +744,90 @@
       });
     }
 
+    function openAdminModal() {
+      const container = document.getElementById('adminList');
+      updatePendingBadge();
+
+      if (allProfiles.length === 0) {
+        container.innerHTML = `<div class="text-center py-10 text-sm text-gray-500">No applications yet.</div>`;
+      } else {
+        const sorted = allProfiles.slice().sort((a, b) => Number(a.isApproved) - Number(b.isApproved));
+        container.innerHTML = sorted.map(p => `
+          <div class="border ${p.isApproved ? 'border-gray-200 bg-white' : 'border-amber-300 bg-amber-50/40'} rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center gap-3">
+            <div class="flex items-start gap-3 flex-1 min-w-0">
+              ${avatarMarkup(p, 'w-14 h-14')}
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+                  <span class="text-sm font-bold text-gray-900">${escapeHtml(p.name)}, ${p.age}</span>
+                  ${p.isApproved
+                    ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Approved</span>`
+                    : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-red-700">Pending Review</span>`
+                  }
+                  ${p.isFeatured ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">Featured</span>` : ''}
+                </div>
+                <div class="text-xs text-gray-500">${escapeHtml(p.city)}, ${escapeHtml(p.country)} • ${escapeHtml(p.gender)} • ${escapeHtml(p.lookingFor)}</div>
+                <div class="text-xs text-gray-700 mt-1"><strong>${escapeHtml(p.hobby)}:</strong> ${escapeHtml(p.bio)}</div>
+              </div>
+            </div>
+            <div class="flex flex-wrap sm:flex-col gap-1.5 shrink-0">
+              ${!p.isApproved
+                ? `<button data-act="approve" data-id="${escapeHtml(p.id)}" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700">Approve</button>`
+                : `<button data-act="unapprove" data-id="${escapeHtml(p.id)}" type="button" class="px-3 py-1.5 rounded-lg bg-gray-200 text-gray-800 text-xs font-semibold hover:bg-gray-300">Hide</button>`
+              }
+              <button data-act="feature" data-id="${escapeHtml(p.id)}" data-val="${p.isFeatured ? '0' : '1'}" type="button" class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-900 text-xs font-semibold hover:bg-amber-200">${p.isFeatured ? 'Unfeature' : 'Feature'}</button>
+              <button data-act="reject" data-id="${escapeHtml(p.id)}" type="button" class="px-3 py-1.5 rounded-lg bg-red-50 text-red-700 text-xs font-semibold hover:bg-red-100">Reject / Delete</button>
+            </div>
+          </div>
+        `).join('');
+
+        container.querySelectorAll('button[data-act]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            if (!sb) return;
+            const id = btn.dataset.id;
+            const act = btn.dataset.act;
+            try {
+              if (act === 'approve') {
+                const { error } = await sb.from('profiles').update({ is_approved: true }).eq('id', id);
+                if (error) throw error;
+                showToast('Profile approved and live!');
+              } else if (act === 'unapprove') {
+                const { error } = await sb.from('profiles').update({ is_approved: false }).eq('id', id);
+                if (error) throw error;
+                showToast('Profile hidden for review');
+              } else if (act === 'feature') {
+                const { error } = await sb.from('profiles').update({ is_featured: btn.dataset.val === '1' }).eq('id', id);
+                if (error) throw error;
+                showToast('Featured status updated');
+              } else if (act === 'reject') {
+                const { error } = await sb.from('profiles').delete().eq('id', id);
+                if (error) throw error;
+                showToast('Application rejected and removed');
+              }
+              await refreshSessionAndData();
+              openAdminModal();
+            } catch (err) {
+              showToast('Action failed: ' + err.message);
+            }
+          });
+        });
+      }
+
+      document.getElementById('adminModal').classList.remove('hidden');
+    }
+
     function openDetailModal(id) {
-      const p = profiles.find(x => String(x.id) === String(id));
+      const p = allProfiles.find(x => String(x.id) === String(id));
       if (!p) return;
-      const canEdit = !sb || (currentUser && p.id === currentUser.id);
+      const canEdit = currentUser && p.id === currentUser.id;
 
       document.getElementById('detailContent').innerHTML = `
         <div class="flex items-center gap-4 mb-4">
           ${avatarMarkup(p, 'w-20 h-20')}
           <div>
             <div class="flex flex-wrap items-center gap-1.5 mb-1">
-              ${p.isFeatured ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">FEATURED</span>` : ''}
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 text-blue-700">${escapeHtml(p.lookingFor)}</span>
+              ${p.isFeatured ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">★ FEATURED</span>` : ''}
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-50 text-rose-700">${escapeHtml(p.lookingFor)}</span>
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-gray-100 text-gray-600">18+</span>
             </div>
             <h3 class="text-lg font-bold text-gray-900 flex items-center gap-1.5">
               ${escapeHtml(p.name)}, ${p.age} ${FLAG_BADGES[p.country] || ''}
@@ -686,40 +835,41 @@
             <p class="text-xs text-gray-500">${escapeHtml(p.city)}, ${escapeHtml(p.country)} • ${escapeHtml(p.gender)}</p>
           </div>
         </div>
-        <div class="bg-gray-50 rounded-xl p-3.5 mb-4 space-y-2">
+        <div class="bg-rose-50/50 border border-rose-100 rounded-xl p-3.5 mb-4 space-y-2">
           <div>
             <div class="text-[11px] font-semibold uppercase tracking-wide text-gray-500">Hobbies</div>
             <div class="text-sm font-medium text-gray-800">${escapeHtml(p.hobby)}</div>
           </div>
           <div>
-            <div class="text-[11px] font-semibold uppercase tracking-wide text-gray-500">Bio</div>
+            <div class="text-[11px] font-semibold uppercase tracking-wide text-gray-500">About</div>
             <p class="text-sm text-gray-700 leading-relaxed">${escapeHtml(p.bio)}</p>
           </div>
         </div>
-        <div class="flex items-center justify-between gap-2">
-          <button id="reportBtn" type="button" class="px-3 py-2 rounded-lg text-xs font-medium text-red-600 hover:bg-red-50 transition">
-            Report Profile
-          </button>
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
-            ${canEdit ? `<button id="deleteProfileBtn" type="button" class="px-3 py-2 rounded-lg text-xs font-medium text-gray-600 hover:bg-gray-100 transition">Delete</button>` : ''}
-            ${canEdit ? `<button id="editProfileBtn" type="button" class="px-3.5 py-2 rounded-lg border border-gray-200 text-xs font-semibold text-gray-700 hover:bg-gray-50 transition">Edit</button>` : ''}
-            <button id="waveBtn" type="button" class="px-3.5 py-2 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 transition">
-              Say Hello
-            </button>
+            ${canEdit ? `<button id="editProfileBtn" type="button" class="px-3.5 py-2 rounded-lg border border-gray-200 text-xs font-semibold text-gray-700 hover:bg-gray-50">Edit</button>` : ''}
+            ${canEdit ? `<button id="deleteProfileBtn" type="button" class="px-3 py-2 rounded-lg text-xs font-medium text-red-600 hover:bg-red-50">Delete</button>` : ''}
+            ${!canEdit ? `<button id="reportBtn" type="button" class="px-3 py-2 rounded-lg text-xs font-medium text-red-600 hover:bg-red-50">Report</button>` : ''}
           </div>
+          <button id="connectOwnerBtn" type="button" class="px-4 py-2 rounded-lg brand-gradient text-white text-xs font-semibold hover:opacity-95 transition">
+            Contact Owner to Connect
+          </button>
         </div>
       `;
       document.getElementById('detailModal').classList.remove('hidden');
 
-      document.getElementById('reportBtn').addEventListener('click', () => {
+      document.getElementById('connectOwnerBtn').addEventListener('click', () => {
         document.getElementById('detailModal').classList.add('hidden');
-        showToast('Report noted for moderator review');
+        openContactModal(`Want to connect with ${p.name} (${p.city}, ${p.country})? Contact the Owner on Telegram or Email for an introduction.`);
       });
 
-      document.getElementById('waveBtn').addEventListener('click', () => {
-        document.getElementById('detailModal').classList.add('hidden');
-        showToast(`Greeting sent to ${p.name}`);
-      });
+      const repBtn = document.getElementById('reportBtn');
+      if (repBtn) {
+        repBtn.addEventListener('click', () => {
+          document.getElementById('detailModal').classList.add('hidden');
+          openContactModal(`To report ${p.name}'s profile, please send a quick message to the Owner on Telegram or Email.`);
+        });
+      }
 
       const editBtn = document.getElementById('editProfileBtn');
       if (editBtn) {
@@ -732,34 +882,27 @@
       const delBtn = document.getElementById('deleteProfileBtn');
       if (delBtn) {
         delBtn.addEventListener('click', async () => {
-          if (sb && currentUser) {
-            const { error } = await sb.from('profiles').delete().eq('id', currentUser.id);
-            if (error) { showToast('Delete failed: ' + error.message); return; }
-            await refreshSessionAndData();
-          } else {
-            profiles = profiles.filter(x => String(x.id) !== String(p.id));
-            saveLocalDemoProfiles();
-            render();
-          }
+          if (!sb || !currentUser) return;
+          const { error } = await sb.from('profiles').delete().eq('id', currentUser.id);
+          if (error) { showToast('Delete failed: ' + error.message); return; }
           document.getElementById('detailModal').classList.add('hidden');
-          showToast('Profile removed');
+          await refreshSessionAndData();
+          showToast('Profile deleted');
         });
       }
     }
 
-    function updateAvatarPreview(avatarUrl, colorKey) {
-      const wrap = document.getElementById('avatarPreviewWrap');
-      wrap.innerHTML = avatarMarkup({ avatarUrl, color: colorKey, name: 'Preview' }, 'w-16 h-16');
+    function updateAvatarPreview(avatarUrl) {
+      document.getElementById('avatarPreviewWrap').innerHTML = avatarMarkup({ avatarUrl, name: 'Preview' }, 'w-16 h-16');
     }
 
     function openEditorModal(profile = null) {
-      if (sb && !currentUser) {
+      if (!currentUser) {
         openAuthModal('signup');
         return;
       }
-
-      if (sb && !profile && currentUser) {
-        profile = profiles.find(x => x.id === currentUser.id) || null;
+      if (!profile) {
+        profile = allProfiles.find(x => x.id === currentUser.id) || null;
       }
 
       selectedAvatarFile = null;
@@ -767,20 +910,18 @@
       document.getElementById('editAvatarFile').value = '';
       document.getElementById('editorError').classList.add('hidden');
 
-      document.getElementById('editorTitle').textContent = profile ? 'Edit Profile' : 'Create Profile';
-      document.getElementById('editId').value = profile ? String(profile.id) : '';
+      document.getElementById('editorTitle').textContent = profile ? 'Edit My Profile' : 'Apply to Join (18+)';
       document.getElementById('editName').value = profile ? profile.name : '';
       document.getElementById('editAge').value = profile ? profile.age : 22;
       document.getElementById('editCity').value = profile ? profile.city : '';
-      document.getElementById('editCountry').value = profile ? profile.country : (state.country === 'All Countries' ? 'Switzerland' : state.country);
+      document.getElementById('editCountry').value = profile ? profile.country : 'Switzerland';
       document.getElementById('editGender').value = profile ? profile.gender : 'Women';
       document.getElementById('editLookingFor').value = profile ? profile.lookingFor : 'Friendship';
-      document.getElementById('editColor').value = profile ? profile.color : 'blue';
       document.getElementById('editHobby').value = profile ? profile.hobby : '';
       document.getElementById('editBio').value = profile ? profile.bio : '';
       document.getElementById('editConsent').checked = !!profile;
 
-      updateAvatarPreview(previewDataUrl, document.getElementById('editColor').value);
+      updateAvatarPreview(previewDataUrl);
       document.getElementById('editorModal').classList.remove('hidden');
     }
 
@@ -794,7 +935,7 @@
         ? 'flex-1 py-1.5 text-xs font-semibold rounded-lg bg-white text-gray-900 shadow-sm'
         : 'flex-1 py-1.5 text-xs font-semibold rounded-lg text-gray-600';
       document.getElementById('signupConsentWrap').classList.toggle('hidden', !isSignup);
-      document.getElementById('authSubmitBtn').textContent = isSignup ? 'Create Account' : 'Log In';
+      document.getElementById('authSubmitBtn').textContent = isSignup ? 'Create Account (18+)' : 'Log In';
       document.getElementById('authError').classList.add('hidden');
       document.getElementById('authModal').classList.remove('hidden');
     }
@@ -817,7 +958,7 @@
       t.textContent = msg;
       t.classList.remove('hidden');
       if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.add('hidden'), 2800);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 3000);
     }
 
     function resetAllFilters() {
@@ -827,28 +968,18 @@
     }
 
     // Event Listeners
-    document.getElementById('searchInput').addEventListener('input', e => {
-      state.search = e.target.value;
-      render();
-    });
-
-    document.getElementById('vipToggle').addEventListener('click', () => {
-      state.featuredOnly = !state.featuredOnly;
-      render();
-    });
-
+    document.getElementById('searchInput').addEventListener('input', e => { state.search = e.target.value; render(); });
+    document.getElementById('vipToggle').addEventListener('click', () => { state.featuredOnly = !state.featuredOnly; render(); });
     document.getElementById('resetFiltersBtn').addEventListener('click', resetAllFilters);
     document.getElementById('emptyResetBtn').addEventListener('click', resetAllFilters);
+    document.getElementById('emptyJoinBtn').addEventListener('click', () => openEditorModal(null));
+    document.getElementById('browseBtn').addEventListener('click', () => document.getElementById('showcase').scrollIntoView({ behavior: 'smooth' }));
 
-    document.getElementById('browseBtn').addEventListener('click', () => {
-      document.getElementById('showcase').scrollIntoView({ behavior: 'smooth' });
-    });
-
-    document.getElementById('featuredBtn').addEventListener('click', () => {
-      state.featuredOnly = true;
-      render();
-      document.getElementById('showcase').scrollIntoView({ behavior: 'smooth' });
-      showToast('Showing featured profiles');
+    document.getElementById('adminPanelBtn').addEventListener('click', openAdminModal);
+    document.getElementById('refreshAdminBtn').addEventListener('click', async () => {
+      await refreshSessionAndData();
+      openAdminModal();
+      showToast('Applications refreshed');
     });
 
     document.getElementById('authActionBtn').addEventListener('click', () => openAuthModal('login'));
@@ -857,15 +988,15 @@
     document.getElementById('myProfileBtn').addEventListener('click', () => openEditorModal(null));
     document.getElementById('heroCreateBtn').addEventListener('click', () => openEditorModal(null));
 
+    document.getElementById('contactBtn').addEventListener('click', () => openContactModal());
+    document.getElementById('heroContactBtn').addEventListener('click', () => openContactModal());
+    document.getElementById('footerContactBtn').addEventListener('click', () => openContactModal());
+
     document.getElementById('logoutBtn').addEventListener('click', async () => {
       if (sb) await sb.auth.signOut();
       currentUser = null;
       await refreshSessionAndData();
       showToast('Logged out');
-    });
-
-    document.getElementById('editColor').addEventListener('change', e => {
-      if (!previewDataUrl) updateAvatarPreview('', e.target.value);
     });
 
     document.getElementById('editAvatarFile').addEventListener('change', e => {
@@ -880,7 +1011,7 @@
       const reader = new FileReader();
       reader.onload = ev => {
         previewDataUrl = ev.target.result;
-        updateAvatarPreview(previewDataUrl, document.getElementById('editColor').value);
+        updateAvatarPreview(previewDataUrl);
       };
       reader.readAsDataURL(file);
     });
@@ -889,13 +1020,13 @@
       e.preventDefault();
       const errBox = document.getElementById('authError');
       errBox.classList.add('hidden');
-      if (!sb) { errBox.textContent = 'Supabase is not configured yet.'; errBox.classList.remove('hidden'); return; }
+      if (!sb) return;
 
       const email = document.getElementById('authEmail').value.trim();
       const password = document.getElementById('authPassword').value;
 
       if (authMode === 'signup' && !document.getElementById('consentAge').checked) {
-        errBox.textContent = 'Please confirm that you are 18+ and consent to uploading your own profile.';
+        errBox.textContent = 'Please confirm that you are 18+ and consent to Owner review.';
         errBox.classList.remove('hidden');
         return;
       }
@@ -905,12 +1036,12 @@
           const { error } = await sb.auth.signUp({ email, password });
           if (error) throw error;
           document.getElementById('authModal').classList.add('hidden');
-          showToast('Account created! Check your email or log in.');
+          showToast('Account created! Please log in and submit your profile.');
         } else {
           const { error } = await sb.auth.signInWithPassword({ email, password });
           if (error) throw error;
           document.getElementById('authModal').classList.add('hidden');
-          showToast('Logged in');
+          showToast('Logged in successfully');
         }
         await refreshSessionAndData();
       } catch (err) {
@@ -923,105 +1054,74 @@
       e.preventDefault();
       const errBox = document.getElementById('editorError');
       errBox.classList.add('hidden');
+      if (!sb || !currentUser) return;
 
-      const name = document.getElementById('editName').value.trim();
       const age = Number(document.getElementById('editAge').value) || 18;
       if (age < 18) {
-        errBox.textContent = 'Age must be 18 or older.';
+        errBox.textContent = 'You must be 18 or older to join.';
         errBox.classList.remove('hidden');
         return;
       }
 
-      const city = document.getElementById('editCity').value.trim();
-      const country = document.getElementById('editCountry').value;
-      const gender = document.getElementById('editGender').value;
-      const lookingFor = document.getElementById('editLookingFor').value;
-      const color = document.getElementById('editColor').value;
-      const hobby = document.getElementById('editHobby').value.trim();
-      const bio = document.getElementById('editBio').value.trim();
-
       const btn = document.getElementById('saveProfileBtn');
       btn.disabled = true;
-      btn.textContent = 'Saving...';
+      btn.textContent = 'Submitting...';
 
       try {
-        if (sb && currentUser) {
-          let uploadedUrl = previewDataUrl && previewDataUrl.startsWith('http') ? previewDataUrl : null;
-          if (selectedAvatarFile) {
-            const ext = (selectedAvatarFile.name.split('.').pop() || 'jpg').toLowerCase();
-            const path = `${currentUser.id}/avatar.${ext}`;
-            const { error: upErr } = await sb.storage.from('avatars').upload(path, selectedAvatarFile, { upsert: true });
-            if (upErr) throw upErr;
-            const { data: pub } = sb.storage.from('avatars').getPublicUrl(path);
-            uploadedUrl = pub.publicUrl;
-          }
-
-          const { error } = await sb.from('profiles').upsert({
-            id: currentUser.id,
-            display_name: name,
-            age, city, country, gender,
-            looking_for: lookingFor,
-            hobby, bio,
-            avatar_url: uploadedUrl
-          });
-          if (error) throw error;
-
-          state.country = country;
-          document.getElementById('editorModal').classList.add('hidden');
-          await refreshSessionAndData();
-          showToast('Profile saved! Visible to others once approved.');
-        } else {
-          const existingId = document.getElementById('editId').value;
-          const record = {
-            id: existingId || ('d' + Date.now()),
-            name, age, city, country, gender, lookingFor, color, hobby, bio,
-            avatarUrl: previewDataUrl || '',
-            isFeatured: true,
-            isApproved: true
-          };
-          if (existingId) {
-            profiles = profiles.map(p => String(p.id) === String(existingId) ? record : p);
-            showToast('Demo profile updated');
-          } else {
-            profiles.unshift(record);
-            state.country = country;
-            showToast('Demo profile added');
-          }
-          saveLocalDemoProfiles();
-          document.getElementById('editorModal').classList.add('hidden');
-          render();
+        let uploadedUrl = previewDataUrl && previewDataUrl.startsWith('http') ? previewDataUrl : null;
+        if (selectedAvatarFile) {
+          const ext = (selectedAvatarFile.name.split('.').pop() || 'jpg').toLowerCase();
+          const path = `${currentUser.id}/avatar.${ext}`;
+          const { error: upErr } = await sb.storage.from('avatars').upload(path, selectedAvatarFile, { upsert: true });
+          if (upErr) throw upErr;
+          const { data: pub } = sb.storage.from('avatars').getPublicUrl(path);
+          uploadedUrl = pub.publicUrl;
         }
+
+        const { error } = await sb.from('profiles').upsert({
+          id: currentUser.id,
+          display_name: document.getElementById('editName').value.trim(),
+          age,
+          city: document.getElementById('editCity').value.trim(),
+          country: document.getElementById('editCountry').value,
+          gender: document.getElementById('editGender').value,
+          looking_for: document.getElementById('editLookingFor').value,
+          hobby: document.getElementById('editHobby').value.trim(),
+          bio: document.getElementById('editBio').value.trim(),
+          avatar_url: uploadedUrl,
+          is_approved: false
+        });
+        if (error) throw error;
+
+        document.getElementById('editorModal').classList.add('hidden');
+        await refreshSessionAndData();
+        showToast('Application sent! Waiting for Owner approval.');
       } catch (err) {
-        errBox.textContent = err.message || 'Could not save profile';
+        errBox.textContent = err.message || 'Could not submit application';
         errBox.classList.remove('hidden');
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Save Profile';
+        btn.textContent = 'Submit Application';
       }
     });
 
     document.getElementById('privacyBtn').addEventListener('click', () => {
-      openInfoModal('Privacy Policy', 'Members control their own profile data and photos. Accounts and profiles can be edited or deleted at any time from the profile card.');
+      openInfoModal('Privacy Policy', 'Only consenting adults (18+) may submit profiles. Your profile is reviewed by the Owner before appearing publicly, and you can edit or delete it anytime.');
     });
 
     document.getElementById('termsBtn').addEventListener('click', () => {
-      openInfoModal('Terms of Service', 'Only adults (18+) may join. Uploading photos of other people without explicit consent is strictly prohibited. Profiles are subject to moderation approval.');
+      openInfoModal('Terms of Service', 'Strictly 18+. Uploading unauthorized photos of other people is prohibited. All introductions and questions are handled directly through the Owner.');
     });
 
-    document.getElementById('contactBtn').addEventListener('click', () => {
-      openInfoModal('Safety & Help', 'Use the Report Profile button on any card to flag inappropriate content or unauthorized photos for moderator review.');
-    });
-
-    ['closeAuthModal', 'closeDetailModal', 'closeEditorModal', 'cancelEditorBtn', 'closeInfoModal'].forEach(id => {
+    ['closeContactModal', 'closeAdminModal', 'closeAuthModal', 'closeDetailModal', 'closeEditorModal', 'cancelEditorBtn', 'closeInfoModal'].forEach(id => {
       document.getElementById(id).addEventListener('click', () => {
-        document.getElementById('authModal').classList.add('hidden');
-        document.getElementById('detailModal').classList.add('hidden');
-        document.getElementById('editorModal').classList.add('hidden');
-        document.getElementById('infoModal').classList.add('hidden');
+        ['contactModal', 'adminModal', 'authModal', 'detailModal', 'editorModal', 'infoModal'].forEach(m => {
+          document.getElementById(m).classList.add('hidden');
+        });
       });
     });
 
-    ['authModal', 'detailModal', 'editorModal', 'infoModal'].forEach(id => {
+    ['contactModal', 'adminModal', 'authModal', 'detailModal', 'editorModal', 'infoModal'].forEach(id => {
       document.getElementById(id).addEventListener('click', e => {
         if (e.target.id === id) e.target.classList.add('hidden');
       });
