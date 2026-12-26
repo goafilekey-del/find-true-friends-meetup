@@ -202,6 +202,41 @@
       </div>
     </div>
 
+    <!-- Official Owner / Host Profile Card (always visible at top) -->
+    <div class="mb-6 rounded-3xl bg-gradient-to-r from-rose-50 via-white to-amber-50 border-2 border-amber-200 p-4 sm:p-5 shadow-md shadow-rose-100/70">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+        <div class="flex items-center gap-3.5 min-w-0 flex-1">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl brand-gradient text-white flex items-center justify-center text-3xl sm:text-4xl shadow-lg shadow-rose-200 shrink-0 border-2 border-amber-300">
+            👑
+          </div>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5 mb-1">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-300 text-amber-950">👑 OFFICIAL OWNER &amp; HOST</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">✓ VERIFIED ADMIN</span>
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-600 text-white">18+</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-extrabold text-gray-900 truncate">Liamaiey — Community Host</h3>
+            <p class="text-xs text-gray-600 leading-relaxed mt-0.5">
+              Welcome! I personally review every member profile, assist with safe VIP introductions &amp; private video calls (by mutual consent), and handle any fraud reports immediately. 🌍 Europe &amp; Canada • 24/7 Support
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-wrap sm:flex-col gap-2 shrink-0">
+          <a id="hostTgBtn" href="https://t.me/Liamaiey" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold shadow-sm transition">
+            <span>✈️</span><span>Telegram @Liamaiey</span>
+          </a>
+          <div class="flex gap-2">
+            <a id="hostEmailBtn" href="mailto:Dropboxmegafilekey@gmail.com" class="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-xl bg-gray-900 hover:bg-black text-white text-xs font-semibold transition">
+              <span>✉️</span><span>Email</span>
+            </a>
+            <button id="hostVipBtn" type="button" class="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-amber-950 text-xs font-extrabold transition">
+              <span>👑</span><span>VIP Plans</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- City-Level Location Bar (updates dynamically per country) -->
     <div id="cityQuickBar" class="hidden mb-3 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
 
@@ -511,6 +546,20 @@
             </p>
           </div>
 
+          <!-- Optional Profile Photo Upload on Sign Up -->
+          <div class="flex items-center gap-3 p-2.5 rounded-xl bg-gray-50 border border-gray-200">
+            <div id="signupPhotoPreview" class="w-12 h-12 rounded-full bg-rose-100 border border-rose-200 overflow-hidden shrink-0 flex items-center justify-center text-lg">
+              📷
+            </div>
+            <div class="min-w-0 flex-1">
+              <label for="signupPhotoInput" class="inline-block px-2.5 py-1 rounded-lg bg-white border border-rose-200 text-[11px] font-bold text-rose-700 hover:bg-rose-50 cursor-pointer">
+                Upload Your Photo (Optional)
+              </label>
+              <input id="signupPhotoInput" type="file" accept="image/*" class="hidden" />
+              <div class="text-[10px] text-gray-500 mt-0.5 truncate" id="signupPhotoName">JPG/PNG up to 5MB — only your own photo</div>
+            </div>
+          </div>
+
           <div class="grid grid-cols-3 gap-2">
             <div class="col-span-2">
               <label for="signupName" class="block text-xs font-medium text-gray-700 mb-1">Full Name / Display Name</label>
@@ -720,7 +769,7 @@
 
   <!-- Profile Detail Modal -->
   <div id="detailModal" class="hidden fixed inset-0 z-40 modal-backdrop flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-rose-100 relative">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-rose-100 relative max-h-[92vh] overflow-y-auto">
       <button id="closeDetailModal" type="button" aria-label="Close" class="absolute top-4 right-4 p-1.5 rounded-lg text-gray-400 hover:bg-gray-100 hover:text-gray-700">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
@@ -1471,30 +1520,64 @@
       if (!p) return;
       const canEdit = currentUser && p.id === currentUser.id;
 
+      const hobbyTags = String(p.hobby || '').split(/[,•|]/).map(t => t.trim()).filter(Boolean);
+      const isLiked = likedIds.includes(p.id);
       document.getElementById('detailContent').innerHTML = `
-        <div class="flex items-center gap-4 mb-4">
-          ${avatarMarkup(p, 'w-20 h-20')}
-          <div>
-            <div class="flex flex-wrap items-center gap-1.5 mb-1">
-              ${p.isFeatured ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-gradient-to-r from-amber-200 to-yellow-200 text-amber-950 border border-amber-300">👑 VIP</span>` : ''}
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-50 text-rose-700">${escapeHtml(p.lookingFor)}</span>
-              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-gray-100 text-gray-600">18+</span>
+        <!-- Instagram-Style Profile Header -->
+        <div class="flex flex-col items-center text-center mb-4">
+          <div class="p-1 rounded-full bg-gradient-to-tr from-rose-500 via-pink-500 to-amber-400 shadow-md mb-2.5">
+            <div class="p-0.5 bg-white rounded-full">
+              ${p.avatarUrl
+                ? `<img src="${escapeHtml(p.avatarUrl)}" alt="${escapeHtml(p.name)}" class="w-24 h-24 rounded-full object-cover" />`
+                : `<div class="w-24 h-24 rounded-full bg-rose-50 flex items-center justify-center"><svg viewBox="0 0 100 100" class="w-16 h-16"><circle cx="50" cy="38" r="16" fill="#fb7185"/><path d="M22 88c3-17 14-26 28-26s25 9 28 26" fill="#fb7185"/></svg></div>`
+              }
             </div>
-            <h3 class="text-lg font-bold text-gray-900 flex items-center gap-1.5">
-              ${escapeHtml(p.name)}, ${p.age} ${FLAG_BADGES[p.country] || ''}
-            </h3>
-            <p class="text-xs text-gray-500">${escapeHtml(p.city)}, ${escapeHtml(p.country)} • ${escapeHtml(p.gender)}</p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-1.5 mb-1">
+            ${p.isFeatured ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-gradient-to-r from-amber-200 to-yellow-200 text-amber-950 border border-amber-300">👑 VIP</span>` : ''}
+            ${p.isApproved ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">✓ Verified</span>` : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-100 text-orange-800">Pending</span>`}
+            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-600 text-white">18+</span>
+          </div>
+          <h3 class="text-xl font-extrabold text-gray-900 flex items-center gap-1.5">
+            ${escapeHtml(p.name)}, ${p.age} ${FLAG_BADGES[p.country] || ''}
+          </h3>
+          <p class="text-xs text-gray-500 mt-0.5">📍 ${escapeHtml(p.city)}, ${escapeHtml(p.country)} • ${escapeHtml(p.gender)}</p>
+        </div>
+
+        <!-- Instagram-Style Stats Row -->
+        <div class="grid grid-cols-3 gap-2 py-2.5 px-3 rounded-2xl bg-gray-50 border border-gray-100 text-center mb-3.5">
+          <div>
+            <div class="text-sm font-extrabold text-gray-900">${p.age}</div>
+            <div class="text-[10px] text-gray-500">Age</div>
+          </div>
+          <div class="border-x border-gray-200">
+            <div class="text-xs font-extrabold text-gray-900 truncate px-1">${escapeHtml(p.country)}</div>
+            <div class="text-[10px] text-gray-500">Country</div>
+          </div>
+          <div>
+            <div class="text-xs font-extrabold text-rose-600 truncate px-1">${escapeHtml(p.lookingFor)}</div>
+            <div class="text-[10px] text-gray-500">Goal</div>
           </div>
         </div>
-        <div class="bg-rose-50/50 border border-rose-100 rounded-xl p-3.5 mb-4 space-y-2">
+
+        <!-- Full Biodata & Interests -->
+        <div class="bg-rose-50/50 border border-rose-100 rounded-2xl p-3.5 mb-3.5 space-y-2.5">
           <div>
-            <div class="text-[11px] font-semibold uppercase tracking-wide text-gray-500">Hobbies</div>
-            <div class="text-sm font-medium text-gray-800">${escapeHtml(p.hobby)}</div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-rose-500 mb-1">Biodata &amp; About</div>
+            <p class="text-xs sm:text-sm text-gray-700 leading-relaxed whitespace-pre-line">${escapeHtml(p.bio)}</p>
           </div>
+          ${hobbyTags.length ? `
           <div>
-            <div class="text-[11px] font-semibold uppercase tracking-wide text-gray-500">About</div>
-            <p class="text-sm text-gray-700 leading-relaxed">${escapeHtml(p.bio)}</p>
-          </div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-rose-500 mb-1">Interests &amp; Hobbies</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${hobbyTags.map(tag => `<span class="px-2.5 py-0.5 rounded-full bg-white border border-rose-200 text-[11px] font-semibold text-gray-700">${escapeHtml(tag)}</span>`).join('')}
+            </div>
+          </div>` : ''}
+        </div>
+        <div class="flex items-center justify-end gap-2 mb-3">
+          <button id="detailLikeBtn" type="button" class="flex-1 py-2 rounded-xl border ${isLiked ? 'border-rose-300 bg-rose-50 text-rose-600' : 'border-gray-200 bg-white text-gray-700'} text-xs font-bold hover:bg-rose-50 transition">
+            ${isLiked ? '❤️ Liked' : '🤍 Like Profile'}
+          </button>
         </div>
         <div class="mb-4 rounded-xl bg-gradient-to-r from-amber-50 to-yellow-50 border border-amber-200 p-3 flex items-center justify-between gap-2">
           <div class="min-w-0">
@@ -1516,6 +1599,21 @@
         </div>
       `;
       document.getElementById('detailModal').classList.remove('hidden');
+
+      const dLike = document.getElementById('detailLikeBtn');
+      if (dLike) {
+        dLike.addEventListener('click', () => {
+          if (!likedIds.includes(p.id)) {
+            likedIds.push(p.id);
+            dLike.innerHTML = '❤️ Liked';
+            showToast(`❤️ Liked ${p.name}! Tap Contact Owner to connect.`);
+          } else {
+            likedIds = likedIds.filter(id => id !== p.id);
+            dLike.innerHTML = '🤍 Like Profile';
+          }
+          try { localStorage.setItem('tf_liked_ids', JSON.stringify(likedIds)); } catch (_) {}
+        });
+      }
 
       const dVip = document.getElementById('detailVipBtn');
       if (dVip) {
@@ -1769,7 +1867,7 @@
           const country = document.getElementById('signupCountry').value;
           const preferredCountry = document.getElementById('signupTargetCountry').value;
           const lookingFor = document.getElementById('signupLookingFor').value;
-          const { error } = await sb.auth.signUp({
+          const { data: signUpData, error } = await sb.auth.signUp({
             email,
             password,
             options: {
@@ -1786,6 +1884,20 @@
             }
           });
           if (error) throw error;
+          if (signupPhotoFile && signUpData && signUpData.user && signUpData.session) {
+            try {
+              const ext = (signupPhotoFile.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+              const filePath = `${signUpData.user.id}/avatar-${Date.now()}.${ext}`;
+              const { error: upErr } = await sb.storage.from('avatars').upload(filePath, signupPhotoFile, { upsert: true });
+              if (!upErr) {
+                const { data: pubData } = sb.storage.from('avatars').getPublicUrl(filePath);
+                if (pubData && pubData.publicUrl) {
+                  await sb.from('profiles').update({ avatar_url: pubData.publicUrl }).eq('id', signUpData.user.id);
+                }
+              }
+            } catch (_) {}
+          }
+          signupPhotoFile = null;
           document.getElementById('authModal').classList.add('hidden');
           showToast('Account created! Please log in and submit your profile.');
         } else {
@@ -1871,6 +1983,25 @@
       document.getElementById('editorModal').classList.add('hidden');
       openVipModal();
     });
+    let signupPhotoFile = null;
+    document.getElementById('signupPhotoInput').addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (file.size > 5 * 1024 * 1024) {
+        showToast('Please choose an image smaller than 5MB');
+        e.target.value = '';
+        return;
+      }
+      signupPhotoFile = file;
+      document.getElementById('signupPhotoName').textContent = file.name;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        document.getElementById('signupPhotoPreview').innerHTML = `<img src="${ev.target.result}" alt="Preview" class="w-full h-full object-cover" />`;
+      };
+      reader.readAsDataURL(file);
+    });
+    const hostVipBtn = document.getElementById('hostVipBtn');
+    if (hostVipBtn) hostVipBtn.addEventListener('click', openVipModal);
     document.getElementById('refreshCaptchaBtn').addEventListener('click', generateCaptcha);
     document.getElementById('reportScamBannerBtn').addEventListener('click', () => {
       openContactModal('To report fraud, a fake profile, or suspicious activity, please message the Owner immediately on Telegram or Email with the member name or details. Action will be taken after review.');
