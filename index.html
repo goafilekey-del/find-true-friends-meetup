@@ -27,9 +27,15 @@
     .swipe-card { touch-action: pan-y; transition: transform 0.25s ease, opacity 0.25s ease; }
     .swipe-right { transform: translateX(120%) rotate(14deg) !important; opacity: 0 !important; }
     .swipe-left { transform: translateX(-120%) rotate(-14deg) !important; opacity: 0 !important; }
+  
+    /* Clean Google Translate styling */
+    .goog-te-banner-frame.skiptranslate, body > .skiptranslate { display: none !important; }
+    body { top: 0 !important; }
+    #google_translate_element { display: none; }
   </style>
 </head>
 <body class="min-h-screen antialiased">
+  <div id="google_translate_element"></div>
 
   <!-- Welcome Entry Banner / Ad Popup -->
   <div id="welcomeAdModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
@@ -82,7 +88,13 @@
         </div>
         <div class="leading-tight">
           <div class="text-sm font-extrabold text-gray-900 tracking-tight">True Friends</div>
-          <div id="modeLabel" class="text-[11px] font-medium text-rose-500">Connecting...</div>
+          <div class="flex items-center gap-1.5">
+            <div id="modeLabel" class="text-[11px] font-medium text-rose-500">Connecting...</div>
+            <span id="liveOnlineNavBadge" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold leading-none">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span id="liveOnlineNavCount">1</span> Online
+            </span>
+          </div>
         </div>
       </div>
 
@@ -98,6 +110,37 @@
         <button id="vipNavBtn" type="button" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 sm:px-3 py-1.5 rounded-lg bg-gradient-to-r from-amber-400 to-yellow-500 text-amber-950 shadow-sm hover:opacity-95 transition">
           <span>👑</span><span class="hidden sm:inline">VIP</span>
         </button>
+        <button id="sellNavBtn" type="button" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 sm:px-3 py-1.5 rounded-lg bg-emerald-600 text-white shadow-sm hover:bg-emerald-700 transition">
+          <span>🛍️</span><span class="hidden sm:inline">Sell</span>
+        </button>
+        <select id="langSwitcher" aria-label="Language" class="text-[11px] font-bold px-2 py-1.5 rounded-lg border border-rose-200 bg-rose-50 text-gray-800 focus:outline-none focus:ring-2 focus:ring-rose-300 max-w-[78px] sm:max-w-[110px]">
+          <option value="en">🇬🇧 EN</option>
+          <option value="de">🇩🇪 DE</option>
+          <option value="fr">🇫🇷 FR</option>
+          <option value="es">🇪🇸 ES</option>
+          <option value="it">🇮🇹 IT</option>
+          <option value="pt">🇵🇹 PT</option>
+          <option value="nl">🇳🇱 NL</option>
+          <option value="pl">🇵🇱 PL</option>
+          <option value="sv">🇸🇪 SV</option>
+          <option value="no">🇳🇴 NO</option>
+          <option value="da">🇩🇰 DA</option>
+          <option value="fi">🇫🇮 FI</option>
+          <option value="cs">🇨🇿 CS</option>
+          <option value="el">🇬🇷 EL</option>
+          <option value="hu">🇭🇺 HU</option>
+          <option value="ro">🇷🇴 RO</option>
+          <option value="hr">🇭🇷 HR</option>
+          <option value="bg">🇧🇬 BG</option>
+          <option value="sk">🇸🇰 SK</option>
+          <option value="sl">🇸🇮 SL</option>
+          <option value="uk">🇺🇦 UK</option>
+          <option value="is">🇮🇸 IS</option>
+          <option value="lt">🇱🇹 LT</option>
+          <option value="lv">🇱🇻 LV</option>
+          <option value="et">🇪🇪 ET</option>
+          <option value="bn">🇧🇩 BN</option>
+        </select>
 
         <button id="authActionBtn" type="button" class="text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-lg bg-gray-900 text-white hover:bg-gray-800 transition">
           Log In
@@ -159,6 +202,9 @@
         <button id="heroVipBtn" type="button" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 text-amber-950 text-xs sm:text-sm font-extrabold shadow-md shadow-amber-200 hover:opacity-95 transition">
           👑 VIP • €19.99 / 6 Mo
         </button>
+        <button id="heroSellBtn" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-extrabold shadow-md shadow-emerald-200 hover:bg-emerald-700 transition">
+          🛍️ Sell Products
+        </button>
       </div>
 
       <!-- Compact VIP Membership Promo Strip -->
@@ -174,7 +220,112 @@
           Get VIP →
         </button>
       </div>
-    </div>
+    
+      <!-- Compact Sell Legal Products Banner (Right Up Front) -->
+      <div class="mt-3 max-w-2xl mx-auto rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50 to-white border border-emerald-200/90 px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-left shadow-sm">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl leading-none">🛍️</span>
+          <div>
+            <div class="text-xs sm:text-sm font-extrabold text-gray-900">Sell Legal Products on Our Marketplace</div>
+            <div class="text-[11px] text-gray-600">Apply to list any verified, 100% legal product — fashion, gifts, beauty, gadgets, crafts &amp; more. Owner reviewed.</div>
+          </div>
+        </div>
+        <button id="sellStripBtn" type="button" class="shrink-0 px-3.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition shadow-sm">
+          Apply to Sell →
+        </button>
+      </div>
+
+      <!-- Live Active Counter + Video Call & Hangout Lounge -->
+      <div id="liveLoungeSection" class="mt-3 max-w-2xl mx-auto rounded-2xl bg-gradient-to-br from-purple-950 via-fuchsia-950 to-rose-950 text-white border border-fuchsia-400/30 p-4 text-left shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-extrabold uppercase tracking-wide">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Live Now
+            </span>
+            <span class="text-xs sm:text-sm font-extrabold">
+              <span id="liveActiveTotal">1</span> Active on Website
+            </span>
+          </div>
+          <span class="text-[10px] text-fuchsia-200/90 font-semibold">📹 18+ Consent-Based Video Lounge</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 text-center mb-3">
+          <div class="rounded-xl bg-white/10 border border-white/15 py-2 px-1">
+            <div class="text-sm sm:text-base font-extrabold text-amber-300" id="liveVideoCount">0</div>
+            <div class="text-[10px] text-purple-100 leading-tight">📹 Video Call</div>
+          </div>
+          <div class="rounded-xl bg-white/10 border border-white/15 py-2 px-1">
+            <div class="text-sm sm:text-base font-extrabold text-pink-300" id="liveChatCount">0</div>
+            <div class="text-[10px] text-purple-100 leading-tight">💬 Having Fun</div>
+          </div>
+          <div class="rounded-xl bg-white/10 border border-white/15 py-2 px-1">
+            <div class="text-sm sm:text-base font-extrabold text-rose-300" id="liveMatchCount">0</div>
+            <div class="text-[10px] text-purple-100 leading-tight">🌹 Matching</div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-fuchsia-200/80 mb-1.5">Set Your Live Mood (visible to active visitors):</div>
+          <div class="flex flex-wrap gap-1.5" id="liveMoodBtns">
+            <button type="button" data-mood="browsing" class="live-mood-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white text-purple-950 transition">☕ Browsing</button>
+            <button type="button" data-mood="video" class="live-mood-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/15 text-white hover:bg-white/25 transition">📹 Ready for Video Call</button>
+            <button type="button" data-mood="chat" class="live-mood-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/15 text-white hover:bg-white/25 transition">💬 Chatting &amp; Having Fun</button>
+            <button type="button" data-mood="match" class="live-mood-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/15 text-white hover:bg-white/25 transition">🌹 Looking to Match</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button id="createVideoRoomBtn" type="button" class="flex-1 min-w-[160px] py-2 px-3 rounded-xl bg-gradient-to-r from-fuchsia-500 to-rose-500 hover:from-fuchsia-400 hover:to-rose-400 text-white text-xs font-extrabold shadow-md transition">
+            📹 Start Private Video Room
+          </button>
+          <button id="requestLiveCallBtn" type="button" class="flex-1 min-w-[160px] py-2 px-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-bold transition">
+            💬 Request Owner Match / Call
+          </button>
+        </div>
+
+        <div id="videoRoomResult" class="hidden mt-2.5 rounded-xl bg-black/30 border border-fuchsia-300/30 p-2.5 text-[11px]">
+          <div class="font-bold text-amber-200 mb-1">Your Private Consent Video Room is Ready:</div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="videoRoomUrlInput" type="text" readonly class="flex-1 min-w-[160px] px-2.5 py-1.5 rounded-lg bg-white/95 text-gray-900 text-[11px] font-mono">
+            <button id="copyVideoRoomBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-white text-[11px] font-bold">Copy</button>
+            <a id="openVideoRoomLink" href="#" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg bg-fuchsia-500 hover:bg-fuchsia-400 text-white text-[11px] font-bold">Join Room →</a>
+          </div>
+          <div class="text-[10px] text-purple-200/80 mt-1">Share this link only with a consenting 18+ match or member you trust.</div>
+        </div>
+
+        <p class="text-[10px] text-purple-200/70 mt-2.5">
+          Real-time count of visitors currently on this page. Never share private details with strangers.
+        </p>
+      </div>
+
+      <!-- Founding Member Offer & Live Schedule Banner -->
+      <div class="mt-3 max-w-2xl mx-auto rounded-2xl bg-gradient-to-r from-amber-50 via-rose-50 to-indigo-50 border border-rose-200/90 px-4 py-3 text-left shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-full bg-amber-400 text-amber-950 text-[10px] font-extrabold">🌟 FOUNDING MEMBER</span>
+              <span class="px-2 py-0.5 rounded-full bg-white border border-rose-200 text-rose-700 text-[10px] font-bold">
+                👥 <span id="realMembersCount">0</span> Registered Members
+              </span>
+            </div>
+            <div class="text-xs sm:text-sm font-extrabold text-gray-900">
+              First 50 Verified Members Get a Founding Badge &amp; Early Access
+            </div>
+            <div class="text-[11px] text-gray-600">
+              ⏰ <strong>Daily Host Live Video &amp; Chat Lounge:</strong> 8:00 PM – 10:00 PM CET (strictly 18+ consent-based).
+            </div>
+          </div>
+          <button id="foundingJoinBtn" type="button" class="shrink-0 px-3.5 py-2 rounded-xl brand-gradient text-white text-xs font-extrabold shadow-sm hover:opacity-95 transition">
+            Claim Spot →
+          </button>
+        </div>
+        <div class="mt-2 pt-2 border-t border-rose-200/60 flex flex-wrap items-center justify-between gap-1 text-[10px] text-gray-600">
+          <span>Cards marked <strong class="text-indigo-700">DEMO • SAMPLE</strong> are fictional AI preview profiles to showcase the design.</span>
+          <span id="demoStatusBadge" class="font-bold text-indigo-700">50 Demo Previews Active</span>
+        </div>
+      </div>
+</div>
   </section>
 
   <!-- Showcase & Filters -->
@@ -330,11 +481,44 @@
         <span>Strictly for consenting adults. Every profile requires Owner approval.</span>
       </div>
       <div class="flex items-center gap-4">
+        <button id="footerSellBtn" type="button" class="font-semibold text-emerald-700 hover:text-emerald-800 underline">Sell Legal Products</button>
         <button id="footerContactBtn" type="button" class="font-semibold text-rose-600 hover:text-rose-700 underline">Contact Owner</button>
         <button id="privacyBtn" type="button" class="hover:text-gray-800 underline">Privacy Policy</button>
         <button id="termsBtn" type="button" class="hover:text-gray-800 underline">Terms</button>
       </div>
     </footer>
+    <!-- Eye-Catching 18+ Community Promo Banner -->
+    <section class="mt-10 rounded-3xl bg-gradient-to-br from-gray-950 via-rose-950 to-pink-950 text-white p-5 sm:p-7 shadow-xl border border-rose-500/30 relative overflow-hidden">
+      <div class="relative z-10 text-center max-w-2xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-200 text-[11px] font-extrabold mb-3">
+          <span>🔞 18+ EXCLUSIVE</span><span>•</span><span>💋 ADULTS ONLY (18–40)</span><span>•</span><span>🌍 25+ COUNTRIES</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2 leading-tight">
+          Meet Real Adults. Enjoy <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-rose-300 to-pink-300">Private Moments</span> &amp; Real Connections. 🔥
+        </h2>
+        <p class="text-xs sm:text-sm text-rose-100/90 leading-relaxed mb-5">
+          Explore consenting 18–40 member profiles across Europe &amp; Canada. Chat directly, arrange private video calls (by mutual consent), hide your profile anytime, and connect safely with Owner-reviewed support.
+        </p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-semibold mb-5">
+          <div class="rounded-xl bg-white/10 border border-white/15 px-2.5 py-2">📹 Private Video Calls</div>
+          <div class="rounded-xl bg-white/10 border border-white/15 px-2.5 py-2">💬 Direct Chat &amp; Match</div>
+          <div class="rounded-xl bg-white/10 border border-white/15 px-2.5 py-2">🙈 Hide Profile Anytime</div>
+          <div class="rounded-xl bg-white/10 border border-white/15 px-2.5 py-2">🛡️ Owner Screened</div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2.5">
+          <button id="promoJoinBtn" type="button" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-400 hover:to-pink-400 text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-rose-900/50 transition">
+            Join Free (18+) 🔥
+          </button>
+          <button id="promoVipBtn" type="button" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-300 to-yellow-400 hover:from-amber-200 hover:to-yellow-300 text-amber-950 text-xs sm:text-sm font-extrabold shadow-lg transition">
+            👑 VIP €19.99 • Lifetime €49.99
+          </button>
+        </div>
+        <p class="text-[10px] text-rose-200/70 mt-3">Strictly 18+ consent-based community • Zero tolerance for fraud or scams • Instant Owner reporting</p>
+      </div>
+    </section>
+
     <!-- Security, Privacy & Trust Center -->
     <section class="mt-12 pt-8 border-t border-rose-100">
       <div class="mb-4">
@@ -498,6 +682,7 @@
           <p class="text-xs text-gray-500">Review member applications and Approve, Feature, or Reject them.</p>
         </div>
         <div class="flex items-center gap-2">
+          <button id="toggleDemoProfilesBtn" type="button" class="text-xs font-bold px-2.5 py-1.5 rounded-lg border border-indigo-200 bg-indigo-50 text-indigo-800 hover:bg-indigo-100">Hide Demo (50)</button>
           <button id="refreshAdminBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-gray-200 text-gray-700 hover:bg-gray-50">Refresh</button>
           <button id="closeAdminModal" type="button" aria-label="Close" class="p-1.5 rounded-lg text-gray-400 hover:bg-gray-100 hover:text-gray-700">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -719,11 +904,173 @@
   </div>
 
   <!-- VIP Membership Modal -->
+  <!-- Sell Legal Products Application Modal -->
+  <div id="sellerModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-emerald-100">
+      <div class="sticky top-0 z-10 bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-4 py-3.5 rounded-t-3xl flex items-center justify-between gap-2">
+        <button id="backSellerModal" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/20 hover:bg-white/30 text-white text-xs font-bold transition">
+          ← Back
+        </button>
+        <div class="text-center">
+          <div class="text-sm font-extrabold leading-tight">🛍️ Sell Legal Products</div>
+          <div class="text-[10px] text-emerald-100">Verified Marketplace Application</div>
+        </div>
+        <button id="closeSellerModal" type="button" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white text-lg leading-none flex items-center justify-center transition" aria-label="Close">
+          &times;
+        </button>
+      </div>
+
+      <div class="p-4 sm:p-5 space-y-4">
+        <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-900 leading-relaxed">
+          <div class="font-extrabold mb-1">✅ Only 100% Legal &amp; Verified Products Allowed</div>
+          <p class="text-[11px] text-emerald-800">
+            Apply below to sell any lawful product or service on our platform. All applications are personally reviewed by the Owner. Illegal, prohibited, counterfeit, or deceptive products are strictly banned.
+          </p>
+        </div>
+
+        <form id="sellerForm" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="sellerBusinessName" class="block text-xs font-bold text-gray-700 mb-1">Shop / Business Name *</label>
+              <input id="sellerBusinessName" type="text" required placeholder="e.g. Bella Gift Studio" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-emerald-400">
+            </div>
+            <div>
+              <label for="sellerFullName" class="block text-xs font-bold text-gray-700 mb-1">Your Full Name *</label>
+              <input id="sellerFullName" type="text" required placeholder="Your real name" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-emerald-400">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="sellerEmail" class="block text-xs font-bold text-gray-700 mb-1">Email Address *</label>
+              <input id="sellerEmail" type="email" required placeholder="you@example.com" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-emerald-400">
+            </div>
+            <div>
+              <label for="sellerTelegram" class="block text-xs font-bold text-gray-700 mb-1">Telegram / WhatsApp (Optional)</label>
+              <input id="sellerTelegram" type="text" placeholder="@username or phone" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-emerald-400">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="sellerCountry" class="block text-xs font-bold text-gray-700 mb-1">Country *</label>
+              <select id="sellerCountry" required class="w-full px-3 py-2 text-xs rounded-xl border border-gray-200 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                <option value="">Select country...</option>
+                <option value="Switzerland">🇨🇭 Switzerland</option>
+                <option value="Germany">🇩🇪 Germany</option>
+                <option value="Netherlands">🇳🇱 Netherlands</option>
+                <option value="Norway">🇳🇴 Norway</option>
+                <option value="France">🇫🇷 France</option>
+                <option value="Denmark">🇩🇰 Denmark</option>
+                <option value="Italy">🇮🇹 Italy</option>
+                <option value="Belgium">🇧🇪 Belgium</option>
+                <option value="Sweden">🇸🇪 Sweden</option>
+                <option value="Finland">🇫🇮 Finland</option>
+                <option value="Austria">🇦🇹 Austria</option>
+                <option value="Spain">🇪🇸 Spain</option>
+                <option value="Portugal">🇵🇹 Portugal</option>
+                <option value="Poland">🇵🇱 Poland</option>
+                <option value="Ireland">🇮🇪 Ireland</option>
+                <option value="Czechia">🇨🇿 Czechia</option>
+                <option value="Greece">🇬🇷 Greece</option>
+                <option value="Hungary">🇭🇺 Hungary</option>
+                <option value="Romania">🇷🇴 Romania</option>
+                <option value="Croatia">🇭🇷 Croatia</option>
+                <option value="Iceland">🇮🇸 Iceland</option>
+                <option value="Luxembourg">🇱🇺 Luxembourg</option>
+                <option value="Canada">🇨🇦 Canada</option>
+                <option value="UK">🇬🇧 United Kingdom</option>
+                <option value="US">🇺🇸 United States</option>
+                <option value="Bangladesh">🇧🇩 Bangladesh</option>
+                <option value="Other">🌍 Other Country</option>
+              </select>
+            </div>
+            <div>
+              <label for="sellerCategory" class="block text-xs font-bold text-gray-700 mb-1">Product Category *</label>
+              <select id="sellerCategory" required class="w-full px-3 py-2 text-xs rounded-xl border border-gray-200 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                <option value="">Choose category...</option>
+                <option value="Fashion & Apparel">👗 Fashion &amp; Apparel</option>
+                <option value="Beauty & Skincare">💄 Beauty, Skincare &amp; Cosmetics</option>
+                <option value="Electronics & Accessories">📱 Electronics &amp; Accessories</option>
+                <option value="Gifts, Flowers & Jewelry">🎁 Gifts, Flowers &amp; Jewelry</option>
+                <option value="Home, Decor & Lifestyle">🏡 Home, Decor &amp; Lifestyle</option>
+                <option value="Handmade & Crafts">🎨 Handmade &amp; Crafts</option>
+                <option value="Digital Products & Services">💻 Digital Products &amp; Services</option>
+                <option value="Food & Packaged Goods">🍫 Packaged Food &amp; Beverages</option>
+                <option value="Books, Art & Media">📚 Books, Art &amp; Media</option>
+                <option value="Other Legal Products">📦 Other Legal Products</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="sellerProductTitle" class="block text-xs font-bold text-gray-700 mb-1">Product Name / Title *</label>
+              <input id="sellerProductTitle" type="text" required placeholder="e.g. Handmade Gift Box" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-emerald-400">
+            </div>
+            <div>
+              <label for="sellerPriceRange" class="block text-xs font-bold text-gray-700 mb-1">Price / Range *</label>
+              <input id="sellerPriceRange" type="text" required placeholder="e.g. €15 – €60" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-emerald-400">
+            </div>
+          </div>
+
+          <div>
+            <label for="sellerProductLink" class="block text-xs font-bold text-gray-700 mb-1">Store / Product Photo Link (Optional)</label>
+            <input id="sellerProductLink" type="url" placeholder="https://..." class="w-full px-3 py-2 text-xs rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-emerald-400">
+          </div>
+
+          <div>
+            <label for="sellerDescription" class="block text-xs font-bold text-gray-700 mb-1">Product Description &amp; Delivery Info *</label>
+            <textarea id="sellerDescription" rows="3" required placeholder="Describe what you sell, authenticity, shipping/delivery regions, and how buyers can order..." class="w-full px-3 py-2 text-xs rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-emerald-400"></textarea>
+          </div>
+
+          <label class="flex items-start gap-2 text-[11px] text-gray-700 bg-gray-50 border border-gray-200 rounded-xl p-2.5 cursor-pointer">
+            <input id="sellerLegalConfirm" type="checkbox" required class="mt-0.5 accent-emerald-600">
+            <span>I confirm that all products I apply to sell are <strong>100% legal, authentic, and comply</strong> with local laws and platform safety rules.</span>
+          </label>
+
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow-md shadow-emerald-200 transition">
+            Submit Seller Application 🛍️
+          </button>
+        </form>
+
+        <!-- Post-submit confirmation + direct send links -->
+        <div id="sellerSuccessBox" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-4 space-y-3 text-center">
+          <div class="text-3xl">✅</div>
+          <div class="text-sm font-extrabold text-emerald-900">Application Prepared &amp; Saved!</div>
+          <p class="text-xs text-emerald-800 leading-relaxed">
+            Tap either button below to send your completed seller application directly to the Owner for fast approval:
+          </p>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <a id="sellerSendTg" href="https://t.me/Liamaiey" target="_blank" rel="noopener" class="flex-1 py-2.5 px-3 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-extrabold transition">
+              Send via Telegram (@Liamaiey)
+            </a>
+            <a id="sellerSendEmail" href="mailto:Dropboxmegafilekey@gmail.com" class="flex-1 py-2.5 px-3 rounded-xl bg-gray-900 hover:bg-gray-800 text-white text-xs font-extrabold transition">
+              Send via Email
+            </a>
+          </div>
+          <div class="flex items-center justify-center gap-3 pt-1">
+            <button id="sellerNewAppBtn" type="button" class="text-xs font-bold text-emerald-700 underline">Submit Another Application</button>
+          </div>
+        </div>
+
+        <button id="backSellerBottomBtn" type="button" class="w-full py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold transition">
+          ← Back to Website
+        </button>
+      </div>
+    </div>
+  </div>
+
   <div id="vipModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border-2 border-amber-300 relative max-h-[92vh] overflow-y-auto">
-      <button id="closeVipModal" type="button" aria-label="Close" class="absolute top-4 right-4 p-1.5 rounded-lg text-gray-400 hover:bg-gray-100 hover:text-gray-700">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-      </button>
+      <div class="flex items-center justify-between mb-2">
+        <button id="vipBackBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs font-bold transition">
+          ← Back
+        </button>
+        <button id="closeVipModal" type="button" aria-label="Close" class="p-1.5 rounded-lg text-gray-400 hover:bg-gray-100 hover:text-gray-700">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
 
       <div class="text-center mb-4">
         <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-300 to-yellow-500 text-3xl shadow-md mb-2">👑</div>
@@ -755,19 +1102,40 @@
       </ul>
 
       <div class="mb-3.5">
-        <div class="text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1.5">Select Payment Method</div>
-        <div class="grid grid-cols-3 gap-2">
-          <button type="button" data-pay="Card Payment" class="pay-method-btn py-2 px-1.5 rounded-xl border-2 border-amber-400 bg-amber-50 text-[11px] font-bold text-gray-900 flex flex-col items-center gap-0.5 transition">
-            <span class="text-base">💳</span><span>Card</span>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-2">Select Payment Method</div>
+        <div class="space-y-2">
+          <button type="button" data-pay="Card Payment" class="pay-method-btn w-full py-2.5 px-3 rounded-xl border-2 border-amber-400 bg-amber-50 text-gray-900 flex items-center justify-between gap-2 text-left transition">
+            <span class="flex items-center gap-2.5">
+              <span class="text-lg">💳</span>
+              <span>
+                <span class="block text-xs font-extrabold">1. Card Payment</span>
+                <span class="block text-[10px] text-gray-600">Visa / Mastercard secure link from Owner</span>
+              </span>
+            </span>
+            <span class="text-xs font-bold text-amber-700">✓</span>
           </button>
-          <button type="button" data-pay="Crypto Payment" class="pay-method-btn py-2 px-1.5 rounded-xl border-2 border-gray-200 bg-white text-[11px] font-bold text-gray-700 flex flex-col items-center gap-0.5 transition">
-            <span class="text-base">₿</span><span>Crypto</span>
+          <button type="button" data-pay="Crypto Payment" class="pay-method-btn w-full py-2.5 px-3 rounded-xl border-2 border-gray-200 bg-white text-gray-700 flex items-center justify-between gap-2 text-left transition">
+            <span class="flex items-center gap-2.5">
+              <span class="text-lg">₿</span>
+              <span>
+                <span class="block text-xs font-extrabold">2. Crypto Payment</span>
+                <span class="block text-[10px] text-gray-500">USDT / BTC wallet address from Owner</span>
+              </span>
+            </span>
+            <span class="text-xs font-bold text-gray-300">○</span>
           </button>
-          <button type="button" data-pay="Other Payment" class="pay-method-btn py-2 px-1.5 rounded-xl border-2 border-gray-200 bg-white text-[11px] font-bold text-gray-700 flex flex-col items-center gap-0.5 transition">
-            <span class="text-base">🌐</span><span>Others</span>
+          <button type="button" data-pay="Other Payment" class="pay-method-btn w-full py-2.5 px-3 rounded-xl border-2 border-gray-200 bg-white text-gray-700 flex items-center justify-between gap-2 text-left transition">
+            <span class="flex items-center gap-2.5">
+              <span class="text-lg">🌐</span>
+              <span>
+                <span class="block text-xs font-extrabold">3. Other Payment Methods</span>
+                <span class="block text-[10px] text-gray-500">PayPal / Bank / Mobile Wallet via Owner</span>
+              </span>
+            </span>
+            <span class="text-xs font-bold text-gray-300">○</span>
           </button>
         </div>
-        <p id="selectedPaymentNote" class="text-[11px] text-gray-600 mt-1.5 text-center">Selected: <strong>6-Month VIP (€19.99)</strong> via <strong>Card Payment</strong></p>
+        <p id="selectedPaymentNote" class="text-[11px] text-gray-600 mt-2 text-center">Selected: <strong>6-Month VIP (€19.99)</strong> via <strong>Card Payment</strong></p>
       </div>
 
       <div class="space-y-2">
@@ -779,13 +1147,16 @@
         </a>
       </div>
       <p class="text-[10px] text-gray-500 text-center mt-2.5">For your security, do not share card details directly. The Owner will send an official payment link or wallet address after confirmation.</p>
+      <button id="vipBottomBackBtn" type="button" class="mt-3 w-full py-2 rounded-xl border border-gray-200 bg-gray-50 hover:bg-gray-100 text-gray-700 text-xs font-bold transition">
+        ← Back to Profiles
+      </button>
     </div>
   </div>
 
   <!-- Profile Detail Modal -->
   <div id="detailModal" class="hidden fixed inset-0 z-40 modal-backdrop flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-rose-100 relative max-h-[92vh] overflow-y-auto">
-      <button id="closeDetailModal" type="button" aria-label="Close" class="absolute top-4 right-4 p-1.5 rounded-lg text-gray-400 hover:bg-gray-100 hover:text-gray-700">
+      <button id="closeDetailModal" type="button" aria-label="Close" class="absolute top-5 right-5 z-10 p-1.5 rounded-lg text-gray-400 hover:bg-gray-100 hover:text-gray-700">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
       <div id="detailContent"></div>
@@ -990,6 +1361,110 @@
       Bangladesh: `<span title="Bangladesh" class="text-sm leading-none align-middle">🇧🇩</span>`
     };
 
+
+    // --- Fictional DEMO • SAMPLE Preview Profiles (50 total: 2 per country across all 25 countries) ---
+    // Clearly labeled as DEMO • SAMPLE; NEVER inserted into Supabase or counted as real members.
+    // Can be hidden with 1 click from Owner Admin Panel when real members join.
+    let showDemoProfiles = (() => {
+      try {
+        const v = localStorage.getItem('tf_show_demo_profiles');
+        return v === null ? true : v === 'true';
+      } catch (_) {
+        return true;
+      }
+    })();
+
+    const DEMO_PALETTES = [
+      ['#f43f5e', '#fb7185'], ['#a855f7', '#ec4899'], ['#6366f1', '#8b5cf6'],
+      ['#ec4899', '#f59e0b'], ['#0ea5e9', '#6366f1'], ['#14b8a6', '#0ea5e9']
+    ];
+
+    function makeDemoAvatar(initials, idx) {
+      const [c1, c2] = DEMO_PALETTES[idx % DEMO_PALETTES.length];
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">` +
+        `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>` +
+        `<rect width="200" height="200" rx="28" fill="url(#g)"/>` +
+        `<circle cx="100" cy="92" r="46" fill="rgba(255,255,255,0.22)"/>` +
+        `<text x="100" y="106" text-anchor="middle" font-family="Arial,sans-serif" font-size="42" font-weight="800" fill="#fff">${initials}</text>` +
+        `<rect x="46" y="152" width="108" height="24" rx="12" fill="rgba(15,23,42,0.58)"/>` +
+        `<text x="100" y="168" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#fff" letter-spacing="1">DEMO SAMPLE</text>` +
+        `</svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    const DEMO_RAW = [
+      // 25 countries x (1 Woman + 1 Man) = 50 clearly labeled DEMO • SAMPLE profiles (ages 18–40)
+      ['Elena M.', 24, 'Women', 'Zurich', 'Switzerland', 'Dating / Partner', 'Hiking & Coffee', 'Fictional preview profile: Alpine weekend hikes, specialty coffee, and meaningful 18+ conversation.'],
+      ['Lukas K.', 29, 'Men', 'Geneva', 'Switzerland', 'Serious Relationship', 'Skiing & Travel', 'Fictional preview profile: Lakefront runs, mountain weekends, and honest companionship.'],
+      ['Hannah S.', 22, 'Women', 'Berlin', 'Germany', 'Friendship', 'Live Music & Vinyl', 'Fictional preview profile: Exploring cozy cafes, indie concerts, and meeting kind new friends.'],
+      ['Jonas B.', 30, 'Men', 'Munich', 'Germany', 'Dating / Partner', 'Photography & Cycling', 'Fictional preview profile: Weekend park walks, photography, and spontaneous city trips.'],
+      ['Sophie V.', 26, 'Women', 'Amsterdam', 'Netherlands', 'Dating / Partner', 'Cycling & Brunch', 'Fictional preview profile: Canal-side cycling, cozy brunch spots, and relaxed evenings.'],
+      ['Daan D.', 32, 'Men', 'Rotterdam', 'Netherlands', 'Serious Relationship', 'Architecture & Coffee', 'Fictional preview profile: Modern design fan, good coffee, and deep late-night chats.'],
+      ['Ingrid L.', 25, 'Women', 'Oslo', 'Norway', 'Dating / Partner', 'Nature & Reading', 'Fictional preview profile: Fjord sunsets, cozy winter books, and respectful connections.'],
+      ['Henrik H.', 31, 'Men', 'Bergen', 'Norway', 'Friendship', 'Kayaking & Cooking', 'Fictional preview profile: Outdoor adventures followed by homemade seafood dinners.'],
+      ['Camille R.', 23, 'Women', 'Paris', 'France', 'Dating / Partner', 'Cinema & Patisserie', 'Fictional preview profile: Classic films, evening walks along the Seine, and warm conversations.'],
+      ['Julien T.', 28, 'Men', 'Lyon', 'France', 'Serious Relationship', 'Food & Culture', 'Fictional preview profile: Weekend markets, romantic dinners, and thoughtful travel partners.'],
+      ['Freja N.', 21, 'Women', 'Copenhagen', 'Denmark', 'Friendship', 'Design & Baking', 'Fictional preview profile: Minimalist design, fresh sourdough, and sunny harbor hangouts.'],
+      ['Mikkel P.', 27, 'Men', 'Aarhus', 'Denmark', 'Dating / Partner', 'Running & Travel', 'Fictional preview profile: Coastal morning runs, music festivals, and genuine smiles.'],
+      ['Giulia C.', 27, 'Women', 'Milan', 'Italy', 'Dating / Partner', 'Fashion & Espresso', 'Fictional preview profile: Evening aperitivo, timeless style, and lively conversations.'],
+      ['Matteo F.', 34, 'Men', 'Rome', 'Italy', 'Serious Relationship', 'History & Pasta', 'Fictional preview profile: Sunset piazzas, cooking nights, and loyal partnership.'],
+      ['Emma W.', 20, 'Women', 'Brussels', 'Belgium', 'Friendship', 'Chocolate & Travel', 'Fictional preview profile: Discovering cozy towns, live jazz, and friendly new circles.'],
+      ['Lucas G.', 30, 'Men', 'Antwerp', 'Belgium', 'Dating / Partner', 'Art & Interior Design', 'Fictional preview profile: Creative soul who values kindness, humor, and honesty.'],
+      ['Astrid E.', 24, 'Women', 'Stockholm', 'Sweden', 'Dating / Partner', 'Fika & Fitness', 'Fictional preview profile: Archipelago summers, cozy fika dates, and positive energy.'],
+      ['Erik J.', 35, 'Men', 'Gothenburg', 'Sweden', 'Marriage / Life Partner', 'Sailing & Gardening', 'Fictional preview profile: Calm coastal living, home-cooked meals, and real commitment.'],
+      ['Aino K.', 19, 'Women', 'Helsinki', 'Finland', 'Friendship', 'Gaming & Coffee', 'Fictional preview profile: Cozy rainy-day chats, indie games, and meeting friendly adults.'],
+      ['Olli M.', 28, 'Men', 'Tampere', 'Finland', 'Dating / Partner', 'Sauna & Photography', 'Fictional preview profile: Lakeside sunsets, quiet nature trails, and warm laughter.'],
+      ['Julia H.', 25, 'Women', 'Vienna', 'Austria', 'Dating / Partner', 'Classical Music & Cafes', 'Fictional preview profile: Traditional coffeehouses, evening concerts, and thoughtful talks.'],
+      ['Felix W.', 36, 'Men', 'Salzburg', 'Austria', 'Serious Relationship', 'Mountains & Baking', 'Fictional preview profile: Alpine weekends, good books, and kind-hearted company.'],
+      ['Lucía G.', 23, 'Women', 'Madrid', 'Spain', 'Dating / Partner', 'Dancing & Tapas', 'Fictional preview profile: Warm summer nights, salsa classes, and cheerful new friends.'],
+      ['Mateo R.', 30, 'Men', 'Barcelona', 'Spain', 'Serious Relationship', 'Beach & Photography', 'Fictional preview profile: Mediterranean mornings, sunset walks, and honest vibes.'],
+      ['Inês S.', 26, 'Women', 'Lisbon', 'Portugal', 'Dating / Partner', 'Surfing & Music', 'Fictional preview profile: Ocean breeze, rooftop sunsets, and relaxed weekend trips.'],
+      ['Tiago L.', 32, 'Men', 'Porto', 'Portugal', 'Friendship', 'Wine & Books', 'Fictional preview profile: Riverside cafes, local history, and genuine friendship.'],
+      ['Zofia K.', 22, 'Women', 'Warsaw', 'Poland', 'Dating / Partner', 'Travel & Movies', 'Fictional preview profile: City breaks, cozy movie marathons, and respectful chats.'],
+      ['Jakub W.', 33, 'Men', 'Krakow', 'Poland', 'Serious Relationship', 'Cooking & Hiking', 'Fictional preview profile: Old Town strolls, homemade dinners, and calm energy.'],
+      ['Aoife O.', 24, 'Women', 'Dublin', 'Ireland', 'Friendship', 'Live Music & Tea', 'Fictional preview profile: Friendly chats, weekend coastal walks, and great humor.'],
+      ['Conor B.', 29, 'Men', 'Cork', 'Ireland', 'Dating / Partner', 'Reading & Hiking', 'Fictional preview profile: Green hills, warm pubs, and sincere connections.'],
+      ['Tereza N.', 21, 'Women', 'Prague', 'Czechia', 'Friendship', 'Sketching & Coffee', 'Fictional preview profile: Historic streets, quiet bookstores, and easygoing conversations.'],
+      ['Tomáš D.', 28, 'Men', 'Brno', 'Czechia', 'Dating / Partner', 'Cycling & Jazz', 'Fictional preview profile: Sunny bike rides, live jazz bars, and spontaneous weekends.'],
+      ['Eleni P.', 27, 'Women', 'Athens', 'Greece', 'Dating / Partner', 'Islands & Cooking', 'Fictional preview profile: Sunset views, Mediterranean meals, and heartfelt conversation.'],
+      ['Nikos S.', 37, 'Men', 'Thessaloniki', 'Greece', 'Marriage / Life Partner', 'Theater & Travel', 'Fictional preview profile: Cultural evenings, warm hospitality, and meaningful partnership.'],
+      ['Dóra T.', 25, 'Women', 'Budapest', 'Hungary', 'Dating / Partner', 'Thermal Spas & Dance', 'Fictional preview profile: Danube night walks, relaxing spa days, and fun company.'],
+      ['Bence F.', 31, 'Men', 'Debrecen', 'Hungary', 'Serious Relationship', 'Baking & Nature', 'Fictional preview profile: Sweet weekend baking, forest hikes, and honest intentions.'],
+      ['Andreea P.', 23, 'Women', 'Bucharest', 'Romania', 'Dating / Partner', 'Fitness & Podcasts', 'Fictional preview profile: Active mornings, cozy evenings, and ambitious conversations.'],
+      ['Alexandru M.', 34, 'Men', 'Cluj-Napoca', 'Romania', 'Serious Relationship', 'Mountains & Coffee', 'Fictional preview profile: Transylvanian road trips, specialty coffee, and loyalty.'],
+      ['Ana K.', 26, 'Women', 'Zagreb', 'Croatia', 'Friendship', 'Sea & Photography', 'Fictional preview profile: Adriatic summers, candid photos, and warm friendships.'],
+      ['Marko B.', 38, 'Men', 'Split', 'Croatia', 'Marriage / Life Partner', 'Sailing & Cooking', 'Fictional preview profile: Peaceful seaside living, family values, and sincere love.'],
+      ['Katrín J.', 24, 'Women', 'Reykjavik', 'Iceland', 'Dating / Partner', 'Hot Springs & Stars', 'Fictional preview profile: Northern lights, cozy sweaters, and calm creative minds.'],
+      ['Jón A.', 30, 'Men', 'Akureyri', 'Iceland', 'Friendship', 'Music & Hiking', 'Fictional preview profile: Quiet snowy days, mountain views, and genuine conversation.'],
+      ['Claire D.', 28, 'Women', 'Luxembourg City', 'Luxembourg', 'Dating / Partner', 'Wine & Languages', 'Fictional preview profile: Multilingual chats, weekend train trips, and relaxed dinners.'],
+      ['Marc L.', 39, 'Men', 'Esch-sur-Alzette', 'Luxembourg', 'Serious Relationship', 'Art & Travel', 'Fictional preview profile: Mature, warm connection with shared curiosity and respect.'],
+      ['Olivia C.', 22, 'Women', 'Toronto', 'Canada', 'Dating / Partner', 'Coffee & Concerts', 'Fictional preview profile: Trying new restaurants, summer patios, and honest vibes.'],
+      ['Liam R.', 30, 'Men', 'Vancouver', 'Canada', 'Serious Relationship', 'Hiking & Cooking', 'Fictional preview profile: Oceanfront walks, cozy rainy nights, and kind hearts.'],
+      ['Amelia H.', 25, 'Women', 'London', 'UK', 'Dating / Partner', 'Museums & Brunch', 'Fictional preview profile: West End shows, Sunday markets, and witty banter.'],
+      ['Oliver W.', 33, 'Men', 'Manchester', 'UK', 'Serious Relationship', 'Live Music & Travel', 'Fictional preview profile: Weekend getaways, good playlists, and real connection.'],
+      ['Madison P.', 23, 'Women', 'New York', 'US', 'Dating / Partner', 'Food & Rooftops', 'Fictional preview profile: City lights, street food tours, and playful conversation.'],
+      ['Ethan T.', 29, 'Men', 'Chicago', 'US', 'Serious Relationship', 'Lakeside Runs & Books', 'Fictional preview profile: Lakefront mornings, cozy cafes, and sincere partnership.']
+    ];
+
+    const DEMO_PREVIEW_PROFILES = DEMO_RAW.map(([name, age, gender, city, country, lookingFor, hobby, bio], idx) => {
+      const initials = name.split(' ').map(s => s[0]).join('').slice(0, 2).toUpperCase();
+      return {
+        id: `demo-preview-${idx + 1}`,
+        name,
+        age,
+        gender,
+        city,
+        country,
+        lookingFor,
+        hobby,
+        bio,
+        avatarUrl: makeDemoAvatar(initials, gender === 'Men' ? idx + 4 : idx),
+        isApproved: true,
+        isFeatured: idx % 9 === 0,
+        isDemo: true
+      };
+    });
+
     let allProfiles = [];
     let currentUser = null;
     let authMode = 'login';
@@ -1168,9 +1643,13 @@
       return true;
     }
 
+    function getCombinedProfiles() {
+      return showDemoProfiles ? [...allProfiles, ...DEMO_PREVIEW_PROFILES] : [...allProfiles];
+    }
+
     function getVisibleProfiles() {
       const q = state.search.trim().toLowerCase();
-      return allProfiles.filter(p => {
+      return getCombinedProfiles().filter(p => {
         if (!p.isApproved && !(currentUser && p.id === currentUser.id)) return false;
         if (state.country !== 'All Countries' && p.country !== state.country) return false;
         if (state.city && state.city !== 'All Cities' && p.city !== state.city) return false;
@@ -1223,8 +1702,18 @@
 
       const list = getVisibleProfiles();
       const locText = state.country === 'All Countries' ? 'all countries' : state.country;
+      const realCnt = allProfiles.filter(p => p.isApproved).length;
+      const demoCnt = showDemoProfiles ? DEMO_PREVIEW_PROFILES.length : 0;
+      const realEl = document.getElementById('realMembersCount');
+      if (realEl) realEl.textContent = String(realCnt);
+      const demoBadge = document.getElementById('demoStatusBadge');
+      if (demoBadge) demoBadge.textContent = showDemoProfiles ? `${demoCnt} Demo Previews Active` : 'Demo Previews Hidden';
+      const toggleBtn = document.getElementById('toggleDemoProfilesBtn');
+      if (toggleBtn) toggleBtn.textContent = showDemoProfiles ? `Hide Demo (${DEMO_PREVIEW_PROFILES.length})` : `Show Demo (${DEMO_PREVIEW_PROFILES.length})`;
       document.getElementById('resultsSubtitle').textContent =
-        `18+ Owner-Approved profiles (${list.length} in ${locText})`;
+        demoCnt > 0
+          ? `${list.length} profiles in ${locText} (${realCnt} real approved • ${demoCnt} DEMO previews)`
+          : `18+ Owner-Approved profiles (${list.length} in ${locText})`;
 
       const isFiltered = state.country !== 'All Countries' || state.gender !== 'All' ||
         state.lookingFor !== 'All' || state.ageRange !== 'All' || state.featuredOnly || state.search.trim() !== '';
@@ -1250,10 +1739,12 @@
             ${avatarMarkup(p)}
             <div class="min-w-0 flex-1">
               <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                ${p.isDemo ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-indigo-100 text-indigo-800 border border-indigo-200">DEMO • SAMPLE</span>` : ''}
                 ${p.isFeatured ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-gradient-to-r from-amber-200 to-yellow-200 text-amber-950 border border-amber-300">👑 VIP</span>` : ''}
                 ${isPendingOwn ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-100 text-orange-800">PENDING OWNER REVIEW</span>` : ''}
                 <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-50 text-rose-700">${escapeHtml(p.lookingFor)}</span>
-                <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-gray-100 text-gray-600">18+</span>
+                <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-700">${p.age} yrs</span>
+                <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold ${p.gender === 'Men' ? 'bg-sky-100 text-sky-800' : (p.gender === 'Women' ? 'bg-pink-100 text-pink-800' : 'bg-purple-100 text-purple-800')}">${p.gender === 'Men' ? '♂ Man' : (p.gender === 'Women' ? '♀ Woman' : escapeHtml(p.gender || 'Other'))}</span>
               </div>
               <div class="flex items-center gap-1.5 text-sm sm:text-base font-bold text-gray-900">
                 <span class="truncate">${escapeHtml(p.name)}, ${p.age}</span>
@@ -1287,9 +1778,10 @@
     function renderCityQuickBar() {
       const bar = document.getElementById('cityQuickBar');
       if (!bar) return;
+      const combined = getCombinedProfiles();
       const scope = state.country === 'All Countries'
-        ? allProfiles
-        : allProfiles.filter(p => p.country === state.country);
+        ? combined
+        : combined.filter(p => p.country === state.country);
       const cityCounts = {};
       scope.forEach(p => {
         const c = (p.city || '').trim();
@@ -1335,8 +1827,10 @@
               : `<svg viewBox="0 0 100 100" class="w-40 h-40 opacity-90" aria-hidden="true"><rect width="100" height="100" rx="20" fill="#ffe4e6"/><circle cx="50" cy="38" r="16" fill="#fb7185"/><path d="M22 88c3-17 14-26 28-26s25 9 28 26" fill="#fb7185"/></svg>`
             }
             <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+              ${p.isDemo ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-indigo-600 text-white shadow">DEMO • SAMPLE</span>` : ''}
               ${p.isFeatured ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-300 text-amber-950 shadow">👑 VIP</span>` : ''}
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-600 text-white shadow">18+</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-600 text-white shadow">${p.age} yrs</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${p.gender === 'Men' ? 'bg-sky-600 text-white' : (p.gender === 'Women' ? 'bg-pink-600 text-white' : 'bg-purple-600 text-white')} shadow">${p.gender === 'Men' ? '♂ Man' : (p.gender === 'Women' ? '♀ Woman' : escapeHtml(p.gender || 'Other'))}</span>
             </div>
             <div class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-black/55 text-white backdrop-blur-sm">
               ${swipeIndex + 1} / ${list.length}
@@ -1539,7 +2033,12 @@
       const isLiked = likedIds.includes(p.id);
       document.getElementById('detailContent').innerHTML = `
         <!-- Instagram-Style Profile Header -->
-        <div class="flex flex-col items-center text-center mb-4">
+        <div class="flex items-center justify-between mb-2">
+          <button id="detailBackBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs font-bold transition">← Back</button>
+          <span class="text-[11px] font-semibold text-gray-400">Member Profile</span>
+          <span class="w-12"></span>
+        </div>
+        <div class="rounded-2xl bg-gradient-to-br from-rose-50 via-pink-50 to-amber-50 border border-rose-100 px-3 pt-4 pb-3 flex flex-col items-center text-center mb-3.5 shadow-sm">
           <div class="p-1 rounded-full bg-gradient-to-tr from-rose-500 via-pink-500 to-amber-400 shadow-md mb-2.5">
             <div class="p-0.5 bg-white rounded-full">
               ${p.avatarUrl
@@ -1551,12 +2050,14 @@
           <div class="flex flex-wrap items-center justify-center gap-1.5 mb-1">
             ${p.isFeatured ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-gradient-to-r from-amber-200 to-yellow-200 text-amber-950 border border-amber-300">👑 VIP</span>` : ''}
             ${p.isApproved ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">✓ Verified</span>` : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-100 text-orange-800">Pending</span>`}
-            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-600 text-white">18+</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-600 text-white">${p.age} yrs</span>
           </div>
           <h3 class="text-xl font-extrabold text-gray-900 flex items-center gap-1.5">
             ${escapeHtml(p.name)}, ${p.age} ${FLAG_BADGES[p.country] || ''}
           </h3>
           <p class="text-xs text-gray-500 mt-0.5">📍 ${escapeHtml(p.city)}, ${escapeHtml(p.country)} • ${escapeHtml(p.gender)}</p>
+        </div>
+
         </div>
 
         <!-- Instagram-Style Stats Row -->
@@ -1613,7 +2114,17 @@
           </button>
         </div>
       `;
+      const dmBody = document.getElementById('detailModalBody') || document.getElementById('detailContent');
+      if (dmBody && p && p.isDemo) {
+        const notice = document.createElement('div');
+        notice.className = 'mb-3 rounded-xl bg-indigo-50 border border-indigo-200 px-3 py-2 text-[11px] font-semibold text-indigo-800';
+        notice.textContent = 'ℹ️ DEMO • SAMPLE PREVIEW: This is a fictional AI-generated sample profile created to showcase the platform layout. It is not a real member.';
+        dmBody.prepend(notice);
+      }
       document.getElementById('detailModal').classList.remove('hidden');
+      try { history.pushState({ modal: 'detail' }, ''); } catch (_) {}
+      const dBack = document.getElementById('detailBackBtn');
+      if (dBack) dBack.addEventListener('click', () => document.getElementById('detailModal').classList.add('hidden'));
 
       const dLike = document.getElementById('detailLikeBtn');
       if (dLike) {
@@ -1742,7 +2253,18 @@
     function openVipModal() {
       setupOwnerContactLinks();
       document.getElementById('vipModal').classList.remove('hidden');
+      try { history.pushState({ modal: 'vip' }, ''); } catch (_) {}
     }
+    function closeVipSafely() {
+      document.getElementById('vipModal').classList.add('hidden');
+    }
+    window.addEventListener('popstate', () => {
+      const openIds = ['sellerModal', 'vipModal', 'detailModal', 'contactModal', 'authModal', 'locationModal', 'editorModal', 'adminModal', 'welcomeAdModal'];
+      openIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && !el.classList.contains('hidden')) el.classList.add('hidden');
+      });
+    });
 
     function openAuthModal(mode = 'login') {
       authMode = mode;
@@ -2032,6 +2554,10 @@
       openInfoModal('Terms of Service', 'Strictly 18+. Uploading unauthorized photos of other people is prohibited. All introductions and questions are handled directly through the Owner.');
     });
 
+    document.getElementById('vipBackBtn').addEventListener('click', closeVipSafely);
+    document.getElementById('vipBottomBackBtn').addEventListener('click', closeVipSafely);
+    document.getElementById('promoJoinBtn').addEventListener('click', () => openAuthModal('signup'));
+    document.getElementById('promoVipBtn').addEventListener('click', openVipModal);
     document.getElementById('vipNavBtn').addEventListener('click', openVipModal);
     document.getElementById('heroVipBtn').addEventListener('click', openVipModal);
     document.getElementById('bannerVipBtn').addEventListener('click', openVipModal);
@@ -2186,6 +2712,11 @@
           b.classList.toggle('border-gray-200', !active);
           b.classList.toggle('bg-white', !active);
           b.classList.toggle('text-gray-700', !active);
+          const indicator = b.lastElementChild;
+          if (indicator) {
+            indicator.textContent = active ? '✓' : '○';
+            indicator.className = active ? 'text-xs font-bold text-amber-700' : 'text-xs font-bold text-gray-300';
+          }
         });
         updateVipLinks();
       });
@@ -2235,7 +2766,274 @@
       });
     });
 
+
+    function openSellerModal() {
+      const m = document.getElementById('sellerModal');
+      if (!m) return;
+      m.classList.remove('hidden');
+      try { history.pushState({ modal: 'seller' }, ''); } catch (_) {}
+    }
+    function closeSellerSafely() {
+      const m = document.getElementById('sellerModal');
+      if (m) m.classList.add('hidden');
+    }
+
+    ['sellNavBtn', 'heroSellBtn', 'sellStripBtn', 'footerSellBtn'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('click', openSellerModal);
+    });
+    ['backSellerModal', 'closeSellerModal', 'backSellerBottomBtn'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('click', closeSellerSafely);
+    });
+    const sellerModalEl = document.getElementById('sellerModal');
+    if (sellerModalEl) {
+      sellerModalEl.addEventListener('click', e => {
+        if (e.target.id === 'sellerModal') closeSellerSafely();
+      });
+    }
+
+    const sellerFormEl = document.getElementById('sellerForm');
+    if (sellerFormEl) {
+      sellerFormEl.addEventListener('submit', e => {
+        e.preventDefault();
+        if (!document.getElementById('sellerLegalConfirm').checked) {
+          alert('Please confirm that your products are 100% legal and authentic.');
+          return;
+        }
+        const app = {
+          shop: document.getElementById('sellerBusinessName').value.trim(),
+          name: document.getElementById('sellerFullName').value.trim(),
+          email: document.getElementById('sellerEmail').value.trim(),
+          telegram: document.getElementById('sellerTelegram').value.trim() || 'Not provided',
+          country: document.getElementById('sellerCountry').value,
+          category: document.getElementById('sellerCategory').value,
+          product: document.getElementById('sellerProductTitle').value.trim(),
+          price: document.getElementById('sellerPriceRange').value.trim(),
+          link: document.getElementById('sellerProductLink').value.trim() || 'None',
+          description: document.getElementById('sellerDescription').value.trim(),
+          submittedAt: new Date().toISOString()
+        };
+        try {
+          const existing = JSON.parse(localStorage.getItem('tf_seller_applications') || '[]');
+          existing.unshift(app);
+          localStorage.setItem('tf_seller_applications', JSON.stringify(existing.slice(0, 20)));
+        } catch (_) {}
+
+        const summary = [
+          'New Legal Product Seller Application',
+          `Shop/Business: ${app.shop}`,
+          `Seller Name: ${app.name}`,
+          `Email: ${app.email}`,
+          `Telegram/WhatsApp: ${app.telegram}`,
+          `Country: ${app.country}`,
+          `Category: ${app.category}`,
+          `Product: ${app.product}`,
+          `Price Range: ${app.price}`,
+          `Store/Photo Link: ${app.link}`,
+          `Description: ${app.description}`,
+          'Legal Declaration: Confirmed 100% legal & authentic.'
+        ].join('\n');
+
+        const cleanTg = OWNER_TELEGRAM_USERNAME.replace(/^@/, '');
+        document.getElementById('sellerSendTg').href = `https://t.me/${cleanTg}?text=${encodeURIComponent(summary)}`;
+        document.getElementById('sellerSendEmail').href = `mailto:${OWNER_CONTACT_EMAIL}?subject=${encodeURIComponent('Seller Application — ' + app.shop + ' (' + app.product + ')')}&body=${encodeURIComponent(summary)}`;
+
+        sellerFormEl.classList.add('hidden');
+        document.getElementById('sellerSuccessBox').classList.remove('hidden');
+      });
+    }
+
+    const sellerNewAppBtn = document.getElementById('sellerNewAppBtn');
+    if (sellerNewAppBtn) {
+      sellerNewAppBtn.addEventListener('click', () => {
+        if (sellerFormEl) {
+          sellerFormEl.reset();
+          sellerFormEl.classList.remove('hidden');
+        }
+        document.getElementById('sellerSuccessBox').classList.add('hidden');
+      });
+    }
+
+
+    // --- Real-Time Active Visitor Counter & Live Mood Lounge (Supabase Realtime Presence) ---
+    let liveChannel = null;
+    let currentLiveMood = 'browsing';
+    const liveGuestKey = (() => {
+      try {
+        let k = sessionStorage.getItem('tf_live_key');
+        if (!k) {
+          k = 'v-' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+          sessionStorage.setItem('tf_live_key', k);
+        }
+        return k;
+      } catch (_) {
+        return 'v-' + Math.random().toString(36).slice(2, 10);
+      }
+    })();
+
+    function updateLiveCountsUI(state) {
+      const entries = Object.values(state || {}).flat();
+      const uniqueCount = Math.max(1, Object.keys(state || {}).length);
+      let videoCount = 0, chatCount = 0, matchCount = 0;
+      entries.forEach(item => {
+        if (item.mood === 'video') videoCount++;
+        else if (item.mood === 'chat') chatCount++;
+        else if (item.mood === 'match') matchCount++;
+      });
+      const navC = document.getElementById('liveOnlineNavCount');
+      const totC = document.getElementById('liveActiveTotal');
+      const vidC = document.getElementById('liveVideoCount');
+      const chC = document.getElementById('liveChatCount');
+      const maC = document.getElementById('liveMatchCount');
+      if (navC) navC.textContent = String(uniqueCount);
+      if (totC) totC.textContent = String(uniqueCount);
+      if (vidC) vidC.textContent = String(videoCount);
+      if (chC) chC.textContent = String(chatCount);
+      if (maC) maC.textContent = String(matchCount);
+    }
+
+    function refreshMoodButtonStyles() {
+      document.querySelectorAll('.live-mood-btn').forEach(btn => {
+        const isActive = btn.dataset.mood === currentLiveMood;
+        btn.className = isActive
+          ? 'live-mood-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white text-purple-950 transition shadow-sm'
+          : 'live-mood-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/15 text-white hover:bg-white/25 transition';
+      });
+    }
+
+    function initLivePresence() {
+      if (!sb || typeof sb.channel !== 'function') return;
+      try {
+        liveChannel = sb.channel('true-friends-online-lobby', {
+          config: { presence: { key: liveGuestKey } }
+        });
+        liveChannel
+          .on('presence', { event: 'sync' }, () => {
+            updateLiveCountsUI(liveChannel.presenceState());
+          })
+          .subscribe(async status => {
+            if (status === 'SUBSCRIBED') {
+              await liveChannel.track({
+                mood: currentLiveMood,
+                joinedAt: new Date().toISOString()
+              });
+            }
+          });
+      } catch (_) {}
+    }
+
+    document.querySelectorAll('.live-mood-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        currentLiveMood = btn.dataset.mood || 'browsing';
+        refreshMoodButtonStyles();
+        if (liveChannel) {
+          try {
+            await liveChannel.track({
+              mood: currentLiveMood,
+              updatedAt: new Date().toISOString()
+            });
+          } catch (_) {}
+        }
+      });
+    });
+
+    const createVideoRoomBtn = document.getElementById('createVideoRoomBtn');
+    if (createVideoRoomBtn) {
+      createVideoRoomBtn.addEventListener('click', () => {
+        const rand = Math.random().toString(36).slice(2, 8).toUpperCase() + '-' + Date.now().toString(36).slice(-4).toUpperCase();
+        const roomUrl = `https://meet.jit.si/TrueFriends-Private-${rand}`;
+        document.getElementById('videoRoomUrlInput').value = roomUrl;
+        document.getElementById('openVideoRoomLink').href = roomUrl;
+        document.getElementById('videoRoomResult').classList.remove('hidden');
+      });
+    }
+
+    const copyVideoRoomBtn = document.getElementById('copyVideoRoomBtn');
+    if (copyVideoRoomBtn) {
+      copyVideoRoomBtn.addEventListener('click', async () => {
+        const input = document.getElementById('videoRoomUrlInput');
+        if (!input || !input.value) return;
+        try {
+          await navigator.clipboard.writeText(input.value);
+          copyVideoRoomBtn.textContent = 'Copied!';
+          setTimeout(() => { copyVideoRoomBtn.textContent = 'Copy'; }, 1600);
+        } catch (_) {
+          input.select();
+          document.execCommand('copy');
+          copyVideoRoomBtn.textContent = 'Copied!';
+          setTimeout(() => { copyVideoRoomBtn.textContent = 'Copy'; }, 1600);
+        }
+      });
+    }
+
+    const requestLiveCallBtn = document.getElementById('requestLiveCallBtn');
+    if (requestLiveCallBtn) {
+      requestLiveCallBtn.addEventListener('click', () => {
+        openContactModal('Hi! I am currently active in the Live Lounge and would like to request a consent-based 18+ chat or private video call introduction.');
+      });
+    }
+
+    initLivePresence();
+
+
+    const foundingJoinBtn = document.getElementById('foundingJoinBtn');
+    if (foundingJoinBtn) {
+      foundingJoinBtn.addEventListener('click', () => openAuthModal('signup'));
+    }
+
+    const toggleDemoProfilesBtn = document.getElementById('toggleDemoProfilesBtn');
+    if (toggleDemoProfilesBtn) {
+      toggleDemoProfilesBtn.addEventListener('click', () => {
+        showDemoProfiles = !showDemoProfiles;
+        try { localStorage.setItem('tf_show_demo_profiles', String(showDemoProfiles)); } catch (_) {}
+        swipeIndex = 0;
+        render();
+      });
+    }
+
     refreshSessionAndData();
   </script>
+
+  <script>
+    function googleTranslateElementInit() {
+      if (window.google && window.google.translate) {
+        new window.google.translate.TranslateElement({
+          pageLanguage: 'en',
+          includedLanguages: 'en,de,fr,es,it,pt,nl,pl,sv,no,da,fi,cs,el,hu,ro,hr,bg,sk,sl,uk,is,lt,lv,et,bn',
+          autoDisplay: false
+        }, 'google_translate_element');
+      }
+    }
+    (function setupLangSwitcher() {
+      const sel = document.getElementById('langSwitcher');
+      if (!sel) return;
+      function applyLang(lang) {
+        if (!lang || lang === 'en') {
+          document.cookie = 'googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC;';
+          document.cookie = 'googtrans=/en/en; path=/;';
+        } else {
+          document.cookie = `googtrans=/en/${lang}; path=/;`;
+        }
+        const combo = document.querySelector('.goog-te-combo');
+        if (combo) {
+          combo.value = lang === 'en' ? '' : lang;
+          combo.dispatchEvent(new Event('change'));
+        } else {
+          location.reload();
+        }
+      }
+      try {
+        const saved = localStorage.getItem('tf_site_lang');
+        if (saved) sel.value = saved;
+      } catch (_) {}
+      sel.addEventListener('change', () => {
+        const lang = sel.value;
+        try { localStorage.setItem('tf_site_lang', lang); } catch (_) {}
+        applyLang(lang);
+      });
+    })();
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
