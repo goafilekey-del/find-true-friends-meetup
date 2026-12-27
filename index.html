@@ -1128,8 +1128,8 @@
             <span class="flex items-center gap-2.5">
               <span class="text-lg">🌐</span>
               <span>
-                <span class="block text-xs font-extrabold">3. Other Payment Methods</span>
-                <span class="block text-[10px] text-gray-500">PayPal / Bank / Mobile Wallet via Owner</span>
+                <span class="block text-xs font-extrabold">3. Telegram Stars &amp; Other</span>
+                <span class="block text-[10px] text-gray-500">Pay with Telegram Stars (direct to @Liamaiey) or other methods</span>
               </span>
             </span>
             <span class="text-xs font-bold text-gray-300">○</span>
@@ -1213,6 +1213,64 @@
           <div class="text-[10px] text-gray-600 text-center leading-snug">
             After sending, click <strong>Telegram (@Liamaiey)</strong> or <strong>Email</strong> below with your TXID to activate VIP quickly.
           </div>
+        </div>
+
+        <!-- Telegram Stars Country-Based Payment Panel -->
+        <div id="vipStarsPanel" class="hidden mt-3 rounded-2xl border-2 border-indigo-200 bg-gradient-to-b from-indigo-50/70 via-white to-sky-50/60 p-3.5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <div class="flex items-center gap-1.5">
+              <span class="text-sm">⭐</span>
+              <span class="text-xs font-extrabold text-gray-900">Telegram Stars Payment</span>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-800 border border-indigo-200">Direct to @Liamaiey</span>
+          </div>
+
+          <p class="text-[11px] text-gray-600 leading-relaxed">
+            Choose your country to see the estimated local cost &amp; required Telegram Stars for your selected VIP plan. Buy Stars on Telegram or Fragment, then send them directly to <strong>@Liamaiey</strong>.
+          </p>
+
+          <div>
+            <label for="starsCountrySelect" class="block text-[10px] font-bold uppercase tracking-wider text-gray-500 mb-1">Select Your Country / Currency</label>
+            <select id="starsCountrySelect" class="w-full px-3 py-2 rounded-xl border border-indigo-200 bg-white text-xs font-semibold text-gray-800 focus:outline-none focus:ring-2 focus:ring-indigo-300">
+              <option value="EUR">🇪🇺 Europe — EUR (€) (DE, NL, FR, IT, ES...)</option>
+              <option value="CHF">🇨🇭 Switzerland — CHF</option>
+              <option value="GBP">🇬🇧 United Kingdom — GBP (£)</option>
+              <option value="CAD">🇨🇦 Canada — CAD ($)</option>
+              <option value="USD">🇺🇸 United States — USD ($)</option>
+              <option value="BDT">🇧🇩 Bangladesh — BDT (৳)</option>
+            </select>
+          </div>
+
+          <div class="rounded-xl bg-white border border-indigo-100 p-3 shadow-sm space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-semibold text-gray-500">Selected Plan</span>
+              <span id="starsPlanLabel" class="text-xs font-extrabold text-gray-900">6-Month VIP</span>
+            </div>
+            <div class="flex items-center justify-between pt-1.5 border-t border-gray-100">
+              <span class="text-[11px] font-semibold text-gray-500">Required Telegram Stars</span>
+              <span id="starsCountDisplay" class="text-sm font-extrabold text-indigo-700">1,400 ⭐</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-semibold text-gray-500">Estimated Local Cost</span>
+              <span id="starsLocalDisplay" class="text-xs font-extrabold text-emerald-700">≈ €19.99</span>
+            </div>
+            <p class="text-[10px] text-gray-500 leading-snug pt-1">
+              Estimates use recent FX rates; final Star checkout price depends on Telegram Web/Fragment vs. App Store/Play Store fees &amp; local tax.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <a href="https://fragment.com/stars" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold text-center transition shadow-sm">
+              ⭐ Buy Stars (Fragment)
+            </a>
+            <a id="starsSendTgBtn" href="https://t.me/Liamaiey" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-[11px] font-bold text-center transition shadow-sm">
+              ✈️ Send Stars to @Liamaiey
+            </a>
+          </div>
+
+          <p class="text-[10px] text-gray-500 text-center leading-snug">
+            After sending Stars as a Gift/Message to <strong>@Liamaiey</strong>, the Owner verifies &amp; activates your VIP right away. (Other methods like PayPal/Bank are also available on request.)
+          </p>
         </div>
       </div>
 
@@ -1676,6 +1734,7 @@
             const cardNoticeEl = document.getElementById('vipCardNotice');
       if (cardNoticeEl) cardNoticeEl.classList.toggle('hidden', selectedPayMethod !== 'Card Payment');
       renderVipCryptoPanel();
+      renderVipStarsPanel();
             updateVipLinks();
           });
         });
@@ -1704,6 +1763,45 @@
       };
     }
 
+    const STARS_FX_RATES = {
+      EUR: { symbol: '€', rate: 1, decimals: 2, label: 'Europe (EUR)' },
+      CHF: { symbol: 'CHF ', rate: 0.9249, decimals: 2, label: 'Switzerland (CHF)' },
+      GBP: { symbol: '£', rate: 0.83718, decimals: 2, label: 'UK (GBP)' },
+      CAD: { symbol: 'CA$', rate: 1.5362, decimals: 2, label: 'Canada (CAD)' },
+      USD: { symbol: '$', rate: 1.0695, decimals: 2, label: 'USA (USD)' },
+      BDT: { symbol: '৳', rate: 134.09, decimals: 0, label: 'Bangladesh (BDT)' }
+    };
+
+    function getSelectedStarsInfo() {
+      const selEl = document.getElementById('starsCountrySelect');
+      const cur = (selEl && selEl.value && STARS_FX_RATES[selEl.value]) ? selEl.value : 'EUR';
+      const meta = STARS_FX_RATES[cur];
+      const isLife = String(selectedVipPlan).toLowerCase().includes('lifetime');
+      const baseEur = isLife ? 49.99 : 19.99;
+      const stars = isLife ? 3500 : 1400;
+      const amt = baseEur * meta.rate;
+      const formatted = meta.decimals === 0
+        ? meta.symbol + Math.round(amt).toLocaleString()
+        : meta.symbol + amt.toFixed(meta.decimals);
+      return { cur, meta, isLife, baseEur, stars, localFormatted: formatted };
+    }
+
+    function renderVipStarsPanel() {
+      const panel = document.getElementById('vipStarsPanel');
+      if (!panel) return;
+      const isStars = selectedPayMethod === 'Other Payment';
+      panel.classList.toggle('hidden', !isStars);
+      if (!isStars) return;
+      const info = getSelectedStarsInfo();
+      document.getElementById('starsPlanLabel').textContent = info.isLife ? 'Lifetime VIP' : '6-Month VIP';
+      document.getElementById('starsCountDisplay').textContent = `${info.stars.toLocaleString()} ⭐`;
+      document.getElementById('starsLocalDisplay').textContent = `≈ ${info.localFormatted}`;
+      const cleanTg = OWNER_TELEGRAM_USERNAME.replace(/^@/, '');
+      const starsMsg = `Hello Owner, I am sending ${info.stars.toLocaleString()} Telegram Stars (≈ ${info.localFormatted}) for ${info.isLife ? 'Lifetime VIP' : '6-Month VIP'}. My email: ${currentUser ? currentUser.email : ''}`;
+      const sendBtn = document.getElementById('starsSendTgBtn');
+      if (sendBtn) sendBtn.href = `https://t.me/${encodeURIComponent(cleanTg)}?text=${encodeURIComponent(starsMsg)}`;
+    }
+
     function updateVipLinks() {
       const cleanTg = OWNER_TELEGRAM_USERNAME.replace(/^@/, '');
       const isCrypto = selectedPayMethod === 'Crypto Payment';
@@ -1714,9 +1812,13 @@
         noteEl.innerHTML = `Selected: <strong>${escapeHtml(selectedVipPlan)}</strong> via <strong>${escapeHtml(methodLabel)}</strong>`;
       }
       renderVipCryptoPanel();
+      const isStars = selectedPayMethod === 'Other Payment';
+      const starsInfo = getSelectedStarsInfo();
       const msg = isCrypto
         ? `Hello Owner, I paid / want to pay for ${selectedVipPlan} (one-time) via ${net.coin} (${net.network}). My email: ${currentUser ? currentUser.email : ''} | TXID: `
-        : `Hello Owner, I would like to activate ${selectedVipPlan} (one-time payment) using ${selectedPayMethod}. My registered email is: ${currentUser ? currentUser.email : ''}`;
+        : isStars
+          ? `Hello Owner, I want to pay for ${selectedVipPlan} using Telegram Stars (${starsInfo.stars.toLocaleString()} Stars ≈ ${starsInfo.localFormatted}) sent to @Liamaiey. My email: ${currentUser ? currentUser.email : ''}`
+          : `Hello Owner, I would like to activate ${selectedVipPlan} (one-time payment) using ${selectedPayMethod}. My registered email is: ${currentUser ? currentUser.email : ''}`;
       const vipTg = document.getElementById('vipTelegramBtn');
       if (vipTg) {
         vipTg.href = `https://t.me/${encodeURIComponent(cleanTg)}?text=${encodeURIComponent(msg)}`;
@@ -2860,6 +2962,14 @@
       openContactModal('Submit an Anonymous Review: send your honest feedback to the Owner on Telegram or Email. Your name and profile will stay hidden when published.');
     });
 
+    const starsCountrySelect = document.getElementById('starsCountrySelect');
+    if (starsCountrySelect) {
+      starsCountrySelect.addEventListener('change', () => {
+        renderVipStarsPanel();
+        updateVipLinks();
+      });
+    }
+
     const switchToCryptoBtn = document.getElementById('switchToCryptoBtn');
     if (switchToCryptoBtn) {
       switchToCryptoBtn.addEventListener('click', () => {
@@ -3173,7 +3283,35 @@
       });
     }
 
+    // Direct payment URL deep-link support (?pay=crypto, ?pay=vip, #pay, #crypto)
+    function handleDirectPaymentLink() {
+      const params = new URLSearchParams(window.location.search);
+      const payParam = (params.get('pay') || '').toLowerCase();
+      const hash = (window.location.hash || '').toLowerCase();
+      const wantSignup = params.get('signup') === '1' || params.get('join') === '1' || hash === '#signup' || hash === '#join';
+      const wantCrypto = payParam === 'crypto' || hash === '#crypto' || hash === '#pay-crypto';
+      const wantVip = payParam === 'vip' || payParam === 'pay' || hash === '#pay' || hash === '#vip';
+      if (wantSignup) {
+        try { sessionStorage.setItem('welcome_ad_seen', '1'); } catch (_) {}
+        const w = document.getElementById('welcomeAdModal');
+        if (w) w.classList.add('hidden');
+        openAuthModal('signup');
+        return;
+      }
+      if (wantCrypto || wantVip) {
+        try { sessionStorage.setItem('welcome_ad_seen', '1'); } catch (_) {}
+        const w = document.getElementById('welcomeAdModal');
+        if (w) w.classList.add('hidden');
+        openVipModal();
+        if (wantCrypto) {
+          const cryptoBtn = document.querySelector('.pay-method-btn[data-pay="Crypto Payment"]');
+          if (cryptoBtn) cryptoBtn.click();
+        }
+      }
+    }
+
     refreshSessionAndData();
+    setTimeout(handleDirectPaymentLink, 50);
   </script>
 
   <script>
